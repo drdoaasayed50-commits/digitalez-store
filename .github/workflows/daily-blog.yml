@@ -1,0 +1,33 @@
+name: Daily SEO & GEO Blog Publisher
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate & publish daily bilingual article
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/daily_publish.py
+
+      - name: Commit & push new article
+        run: |
+          git config user.name "Digitalez Auto-Publisher"
+          git config user.email "bot@digitalez.uk"
+          git add data/articles.json scripts/keywords_queue.json sitemap.xml
+          git diff --cached --quiet || (git commit -m "chore: publish daily SEO/GEO article" && git push)
