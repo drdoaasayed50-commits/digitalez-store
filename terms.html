@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشروط والأحكام | Terms of Service — DIGITALEZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta name="google-adsense-account" content="ca-pub-7791512263548985" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7791512263548985" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/images/logo-digitalez.png" alt="DIGITALEZ" class="brand-logo" /></a>
+      <nav class="nav-links">
+        <a href="index.html" id="navHome">المتجر</a>
+        <a href="blog.html" id="navBlog">المدونة والأدلة</a>
+        <a href="about.html" id="navAbout">من نحن</a>
+        <a href="contact.html" id="navContact">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 52px 0; max-width: 860px;">
+    <div class="step-card" style="padding: 36px;" id="contentBox"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-accent-bar"></div>
+    <div class="container footer-bottom" style="border-top:none;padding-top:24px;">
+      <p id="footerCopy">© 2026 DIGITALEZ (digitalez.uk) — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    let lang = localStorage.getItem("watzzi_lang") || "ar";
+    function render() {
+      const isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+      document.getElementById("langToggle").textContent = isEn ? "العربية" : "English";
+      document.getElementById("navHome").textContent = isEn ? "Store" : "المتجر";
+      document.getElementById("navBlog").textContent = isEn ? "Guides & Blog" : "المدونة والأدلة";
+      document.getElementById("navAbout").textContent = isEn ? "About" : "من نحن";
+      document.getElementById("navContact").textContent = isEn ? "Contact" : "تواصل معنا";
+      document.getElementById("footerCopy").textContent = isEn
+        ? "© 2026 DIGITALEZ (digitalez.uk). All rights reserved."
+        : "© 2026 DIGITALEZ (digitalez.uk) — جميع الحقوق محفوظة.";
+
+      document.getElementById("contentBox").innerHTML = isEn ? `
+        <h1 style="margin-bottom:12px;">Terms of Service</h1>
+        <p style="margin-bottom:14px;">By using digitalez.uk, you agree to the following terms:</p>
+        <h3 style="margin:16px 0 8px;">1. Digital License</h3>
+        <p style="margin-bottom:12px;">All PDF playbooks and templates are licensed for personal and commercial use in your own projects. Reselling or redistributing the raw files is prohibited.</p>
+        <h3 style="margin:16px 0 8px;">2. Instant Delivery & Refunds</h3>
+        <p style="margin-bottom:12px;">Because digital products are delivered instantly upon payment, all sales are final once downloaded. If you experience any technical issue accessing a file, contact support@digitalez.uk for immediate assistance.</p>
+      ` : `
+        <h1 style="margin-bottom:12px;">الشروط والأحكام</h1>
+        <p style="margin-bottom:14px;">باستخدامك موقع digitalez.uk فإنك توافق على الشروط التالية:</p>
+        <h3 style="margin:16px 0 8px;">1. رخصة الاستخدام الرقمية</h3>
+        <p style="margin-bottom:12px;">جميع ملفات الـ PDF والقوالب مرخصة للاستخدام الشخصي والتجاري في مشاريعك وأعمالك الخاصة، ويُمنع إعادة بيع الملفات الخام أو توزيعها مجاناً.</p>
+        <h3 style="margin:16px 0 8px;">2. التسليم الفوري والاسترجاع</h3>
+        <p style="margin-bottom:12px;">نظراً لطبيعة المنتجات الرقمية والتسليم الفوري بعد الدفع، تكون المبيعات نهائية بعد التحميل، وفي حال واجهت أي مشكلة تقنية نضمن لك الدعم الفوري عبر support@digitalez.uk.</p>
+      `;
+    }
+    document.getElementById("langToggle").onclick = () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("watzzi_lang", lang);
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>

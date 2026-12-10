@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>من نحن | About DIGITALEZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta name="google-adsense-account" content="ca-pub-7791512263548985" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7791512263548985" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/images/logo-digitalez.png" alt="DIGITALEZ" class="brand-logo" /></a>
+      <nav class="nav-links">
+        <a href="index.html" id="navHome">المتجر</a>
+        <a href="blog.html" id="navBlog">المدونة والأدلة</a>
+        <a href="about.html" id="navAbout">من نحن</a>
+        <a href="contact.html" id="navContact">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 52px 0; max-width: 860px;">
+    <div class="step-card" style="padding: 36px;" id="contentBox"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-accent-bar"></div>
+    <div class="container footer-bottom" style="border-top:none;padding-top:24px;">
+      <p id="footerCopy">© 2026 DIGITALEZ (digitalez.uk) — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    let lang = localStorage.getItem("watzzi_lang") || "ar";
+    function render() {
+      const isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+      document.getElementById("langToggle").textContent = isEn ? "العربية" : "English";
+      document.getElementById("navHome").textContent = isEn ? "Store" : "المتجر";
+      document.getElementById("navBlog").textContent = isEn ? "Guides & Blog" : "المدونة والأدلة";
+      document.getElementById("navAbout").textContent = isEn ? "About" : "من نحن";
+      document.getElementById("navContact").textContent = isEn ? "Contact" : "تواصل معنا";
+      document.getElementById("footerCopy").textContent = isEn
+        ? "© 2026 DIGITALEZ (digitalez.uk). All rights reserved."
+        : "© 2026 DIGITALEZ (digitalez.uk) — جميع الحقوق محفوظة.";
+
+      document.getElementById("contentBox").innerHTML = isEn ? `
+        <h1 style="margin-bottom:14px;">About DIGITALEZ (digitalez.uk)</h1>
+        <p style="margin-bottom:14px;">DIGITALEZ is a bilingual digital publishing and productivity studio dedicated to helping founders, marketers, designers, and freelancers work faster with practical, ready-to-use systems.</p>
+        <h3 style="margin:18px 0 8px;">Our Mission</h3>
+        <p style="margin-bottom:14px;">Instead of vague theory, we research and package structured playbooks, prompt engineering frameworks, visual identity guides, and business templates in both English and Arabic—making high-leverage workflows accessible to everyone.</p>
+        <h3 style="margin:18px 0 8px;">What We Publish</h3>
+        <ul class="feature-list">
+          <li>Free educational articles and step-by-step guides in our Knowledge Hub.</li>
+          <li>Bilingual (English & Arabic) 20+ page PDF playbooks across AI, Marketing, Design, and Business.</li>
+          <li>Instant, encrypted digital fulfillment powered by Stripe and Cloudflare.</li>
+        </ul>
+      ` : `
+        <h1 style="margin-bottom:14px;">من نحن — DIGITALEZ (digitalez.uk)</h1>
+        <p style="margin-bottom:14px;">منصة <strong>DIGITALEZ</strong> هي استوديو نشر رقمي وأدوات إنتاجية ثنائي اللغة (عربي / إنجليزي)، يهدف إلى تمكين رواد الأعمال والمسوقين والمصممين والمستقلين من إنجاز أعمالهم بسرعة وجودة احترافية.</p>
+        <h3 style="margin:18px 0 8px;">رسالتنا</h3>
+        <p style="margin-bottom:14px;">بدلاً من النظريات العامة، نعمل على إعداد وتنقيح أدلة تطبيقية عملية، وأطر هندسة الأوامر للذكاء الاصطناعي، وخطط التسويق، وأنظمة التصميم، ونماذج إدارة الأعمال بصيغ احترافية جاهزة للتطبيق الفوري.</p>
+        <h3 style="margin:18px 0 8px;">ماذا نقدم؟</h3>
+        <ul class="feature-list">
+          <li>مقالات وشروحات مجانية معمقة في قسم المدونة والأدلة.</li>
+          <li>مكتبة أدلة رقمية احترافية (PDF) باللغتين العربية والإنجليزية في 4 تخصصات رئيسية.</li>
+          <li>تسليم رقمي فوري وآمن بالكامل عبر Stripe وCloudflare.</li>
+        </ul>
+      `;
+    }
+    document.getElementById("langToggle").onclick = () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("watzzi_lang", lang);
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>

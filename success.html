@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Confirmed — Instant Download | DIGITALEZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container" style="padding: 64px 0; max-width: 860px;">
+    <div class="step-card" style="padding: 32px;">
+      <div id="successBadge" class="eyebrow" style="margin-bottom: 14px;">✓ تم تأكيد الدفع</div>
+      <h1 id="successTitle" style="font-size: 1.8rem; margin-bottom: 10px;">شكراً لشرائك! ملفاتك الرقمية جاهزة للتحميل الفوري</h1>
+      <p id="successSub" style="color: var(--text-muted); margin-bottom: 24px;">
+        يمكنك تحميل النسختين العربية والإنجليزية (PDF) مباشرة من الروابط أدناه.
+      </p>
+      <div id="downloadList" style="display: grid; gap: 14px; margin-bottom: 24px;"></div>
+      <a id="backBtn" href="index.html" class="btn btn-ghost">← العودة إلى المتجر</a>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get("lang") || localStorage.getItem("watzzi_lang") || "ar";
+      const isEn = lang === "en";
+
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+      document.title = isEn
+        ? "Payment Confirmed — Instant Download | DIGITALEZ"
+        : "تم تأكيد الدفع — التحميل الفوري | DIGITALEZ";
+
+      document.getElementById("successBadge").textContent = isEn
+        ? "✓ Payment Confirmed"
+        : "✓ تم تأكيد الدفع";
+      document.getElementById("successTitle").textContent = isEn
+        ? "Thank You! Your Digital Files Are Ready for Instant Download"
+        : "شكراً لشرائك! ملفاتك الرقمية جاهزة للتحميل الفوري";
+      document.getElementById("successSub").textContent = isEn
+        ? "Download both the English and Arabic PDF editions directly using the buttons below."
+        : "يمكنك تحميل النسختين العربية والإنجليزية (PDF) مباشرة من الروابط أدناه.";
+      document.getElementById("backBtn").textContent = isEn
+        ? "← Back to Store"
+        : "← العودة إلى المتجر";
+
+      const sessionId = params.get("session_id");
+      const demoIds = params.get("demo_items");
+      const paidFlag = params.get("paid");
+      const listEl = document.getElementById("downloadList");
+
+      let purchasedIds = [];
+
+      if (sessionId) {
+        try {
+          const res = await fetch(`/api/verify-session?session_id=${encodeURIComponent(sessionId)}`);
+          const data = await res.json();
+          if (res.ok && data.paid && Array.isArray(data.productIds)) {
+            purchasedIds = data.productIds;
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      } else if (paidFlag === "1") {
+        try {
+          purchasedIds = JSON.parse(localStorage.getItem("digitalez_pending_items") || "[]");
+          localStorage.removeItem("digitalez_pending_items");
+        } catch (_) {}
+      } else if (demoIds) {
+        purchasedIds = demoIds.split(",").filter(Boolean);
+      }
+
+      if (!purchasedIds.length) {
+        listEl.innerHTML = `<p style="color:#d93829;font-weight:600;">${
+          isEn ? "No valid paid session found." : "لم يتم العثور على جلسة دفع صالحة."
+        }</p>`;
+        return;
+      }
+
+      localStorage.removeItem("watzzi_cart");
+
+      const expandedIds = new Set();
+      purchasedIds.forEach((id) => {
+        const prod = window.STORE_PRODUCTS.find((p) => p.id === id);
+        if (!prod) return;
+        if (prod.isBundle && Array.isArray(prod.bundleItems)) {
+          prod.bundleItems.forEach((childId) => expandedIds.add(childId));
+        } else if (prod.downloads) {
+          expandedIds.add(prod.id);
+        }
+      });
+
+      const items = window.STORE_PRODUCTS.filter((p) => expandedIds.has(p.id) && p.downloads);
+      listEl.innerHTML = items.map((p) => `
+        <div class="cart-item" style="justify-content: space-between; flex-wrap: wrap; padding: 16px;">
+          <div style="display:flex; gap:12px; align-items:center; flex:1; min-width:240px;">
+            <img src="${p.image}" alt="${isEn ? p.title.en : p.title.ar}" />
+            <div>
+              <div style="font-weight:600;color:var(--charcoal);">${isEn ? p.title.en : p.title.ar}</div>
+              <div style="font-size:0.84rem; color:var(--text-muted);">${p.format} • ${p.pages}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${isEn ? `
+              <a class="btn btn-primary" href="${p.downloads.en}" download>Download PDF (English)</a>
+              <a class="btn btn-ghost" href="${p.downloads.ar}" download>Download PDF (Arabic)</a>
+            ` : `
+              <a class="btn btn-primary" href="${p.downloads.ar}" download>تحميل PDF (النسخة العربية)</a>
+              <a class="btn btn-ghost" href="${p.downloads.en}" download>تحميل PDF (النسخة الإنجليزية)</a>
+            `}
+          </div>
+        </div>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>

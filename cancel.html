@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout Cancelled | DIGITALEZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container" style="padding: 80px 0; max-width: 620px; text-align: center;">
+    <div class="step-card" style="padding: 36px;">
+      <h1 id="cancelTitle" style="margin-bottom: 12px;">لم تكتمل عملية الدفع</h1>
+      <p id="cancelDesc" style="color: var(--text-muted); margin-bottom: 24px;">
+        لا تقلق، لم يتم خصم أي مبلغ من بطاقتك. سلتك ما زالت محفوظة ويمكنك المحاولة مجدداً في أي وقت.
+      </p>
+      <a id="cancelBack" href="index.html" class="btn btn-primary">العودة إلى المتجر</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const lang = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("watzzi_lang") || "ar";
+      if (lang === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+        document.getElementById("cancelTitle").textContent = "Checkout Cancelled";
+        document.getElementById("cancelDesc").textContent = "No worries—you were not charged. Your cart is still saved whenever you're ready.";
+        document.getElementById("cancelBack").textContent = "← Return to Store";
+      }
+    })();
+  </script>
+</body>
+</html>

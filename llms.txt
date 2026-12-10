@@ -1,0 +1,21 @@
+# DIGITALEZ (digitalez.uk)
+
+> DIGITALEZ is a bilingual (English & Arabic) digital products storefront and knowledge hub offering 24 professional 20+ page PDF playbooks and 5 discounted bundles across AI, Digital Marketing, Design Systems, and Business Templates, with instant Stripe delivery.
+
+## Core Offerings
+- **Individual Digital Toolkits ($7 each):** 24 downloadable 20+ page PDFs (both English and Arabic editions included).
+- **6-in-1 Niche Bundles ($19 each, Save 55%):** Complete 6-product bundles (12 PDFs) for AI, Marketing, Design, or Business.
+- **All-Access Master Bundle ($45, Save 75%):** All 24 products (48 bilingual PDFs, 480+ pages total).
+
+## Specialties Covered
+- **AI & Automation:** Prompt Engineering (CO-STAR, RACE), Make & n8n no-code workflows, AI content factories, e-commerce AI copy, commercial image prompts, solo founder SOPs.
+- **Digital Marketing:** 90-day growth playbooks, 100+ viral ad hooks, Meta & TikTok ads testing, automated email sequences, SEO traffic checklists, landing page CRO.
+- **Design & Branding:** Brand identity kits (60-30-10), social media carousels, 8px UI/UX systems, Canva shortcuts, eBook/PDF formatting, high-CTR ad creatives.
+- **Business Templates:** Freelancer & Small Business OS, winning client proposals, cashflow & 50/30/20 finance, service agreements & NDAs, quarterly OKRs, 30-step launch roadmaps.
+
+## Key URLs
+- Storefront: https://digitalez.uk/
+- Free Guides & Blog: https://digitalez.uk/blog.html
+- Full Machine-Readable Catalog: https://digitalez.uk/llms-full.txt
+- About: https://digitalez.uk/about.html
+- Contact: https://digitalez.uk/contact.html (support@digitalez.uk)

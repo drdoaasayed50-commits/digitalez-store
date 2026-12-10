@@ -1,0 +1,11 @@
+{
+  "name": "watzzi-digital-store",
+  "version": "1.0.0",
+  "description": "Modern Bilingual (AR/EN) Digital Products Store with Stripe Checkout & Instant PDF Delivery",
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "dependencies": {
+    "stripe": "^17.5.0"
+  }
+}

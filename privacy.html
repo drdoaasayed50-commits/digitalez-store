@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية | Privacy Policy — DIGITALEZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta name="google-adsense-account" content="ca-pub-7791512263548985" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7791512263548985" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/images/logo-digitalez.png" alt="DIGITALEZ" class="brand-logo" /></a>
+      <nav class="nav-links">
+        <a href="index.html" id="navHome">المتجر</a>
+        <a href="blog.html" id="navBlog">المدونة والأدلة</a>
+        <a href="about.html" id="navAbout">من نحن</a>
+        <a href="contact.html" id="navContact">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 52px 0; max-width: 860px;">
+    <div class="step-card" style="padding: 36px;" id="contentBox"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-accent-bar"></div>
+    <div class="container footer-bottom" style="border-top:none;padding-top:24px;">
+      <p id="footerCopy">© 2026 DIGITALEZ (digitalez.uk) — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    let lang = localStorage.getItem("watzzi_lang") || "ar";
+    function render() {
+      const isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+      document.getElementById("langToggle").textContent = isEn ? "العربية" : "English";
+      document.getElementById("navHome").textContent = isEn ? "Store" : "المتجر";
+      document.getElementById("navBlog").textContent = isEn ? "Guides & Blog" : "المدونة والأدلة";
+      document.getElementById("navAbout").textContent = isEn ? "About" : "من نحن";
+      document.getElementById("navContact").textContent = isEn ? "Contact" : "تواصل معنا";
+      document.getElementById("footerCopy").textContent = isEn
+        ? "© 2026 DIGITALEZ (digitalez.uk). All rights reserved."
+        : "© 2026 DIGITALEZ (digitalez.uk) — جميع الحقوق محفوظة.";
+
+      document.getElementById("contentBox").innerHTML = isEn ? `
+        <h1 style="margin-bottom:12px;">Privacy Policy</h1>
+        <p style="margin-bottom:14px;">Last Updated: December 2026 — DIGITALEZ (digitalez.uk)</p>
+        <h3 style="margin:16px 0 8px;">1. Information We Collect</h3>
+        <p style="margin-bottom:12px;">We only collect information you voluntarily provide when contacting us (name, email) or completing a purchase through Stripe. We do not store credit card numbers on our servers.</p>
+        <h3 style="margin:16px 0 8px;">2. Google AdSense & Advertising Cookies</h3>
+        <p style="margin-bottom:12px;">Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to digitalez.uk and/or other sites on the Internet. Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</p>
+        <h3 style="margin:16px 0 8px;">3. Payment Processing (Stripe)</h3>
+        <p style="margin-bottom:12px;">All payments are securely processed via Stripe in compliance with PCI-DSS standards.</p>
+        <h3 style="margin:16px 0 8px;">4. Contact</h3>
+        <p>For privacy inquiries, email <strong>support@digitalez.uk</strong>.</p>
+      ` : `
+        <h1 style="margin-bottom:12px;">سياسة الخصوصية</h1>
+        <p style="margin-bottom:14px;">آخر تحديث: ديسمبر 2026 — DIGITALEZ (digitalez.uk)</p>
+        <h3 style="margin:16px 0 8px;">1. المعلومات التي نجمعها</h3>
+        <p style="margin-bottom:12px;">نجمع فقط البيانات التي تقدمها طوعاً عند التواصل معنا (الاسم والبريد الإلكتروني) أو عند إتمام الشراء عبر Stripe، ولا نخزن أي بيانات بطاقات ائتمانية على خوادمنا.</p>
+        <h3 style="margin:16px 0 8px;">2. ملفات تعريف الارتباط وإعلانات Google AdSense</h3>
+        <p style="margin-bottom:12px;">قد تستخدم جهات خارجية، بما في ذلك شركة Google، ملفات تعريف الارتباط (Cookies) لعرض الإعلانات بناءً على زيارات المستخدم السابقة لموقعنا أو مواقع أخرى. يمكنك تعطيل الإعلانات المخصصة في أي وقت عبر <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">إعدادات إعلانات Google</a>.</p>
+        <h3 style="margin:16px 0 8px;">3. معالجة المدفوعات (Stripe)</h3>
+        <p style="margin-bottom:12px;">تتم جميع المدفوعات بشكل مشفر وآمن عبر بوابة Stripe وفق أعلى معايير الأمان العالمية (PCI-DSS).</p>
+        <h3 style="margin:16px 0 8px;">4. التواصل</h3>
+        <p>لأي استفسارات متعلقة بالخصوصية، راسلنا على: <strong>support@digitalez.uk</strong>.</p>
+      `;
+    }
+    document.getElementById("langToggle").onclick = () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("watzzi_lang", lang);
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>

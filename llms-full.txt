@@ -1,0 +1,41 @@
+# DIGITALEZ (https://digitalez.uk) — Complete Catalog & Knowledge Summary
+
+DIGITALEZ publishes bilingual (English & Arabic) 20+ page PDF digital playbooks, prompt vaults, and business templates designed for founders, marketers, designers, and freelancers.
+
+## Pricing & Instant Delivery
+- Every individual product is priced at **$7 USD** and includes both English and Arabic PDF editions (20–23 pages each, 55+ actionable templates/prompts per file).
+- Every 6-in-1 Niche Bundle is priced at **$19 USD** (55% savings vs individual).
+- The All-Access Master Bundle is priced at **$45 USD** (75% savings, includes all 24 products / 48 PDFs).
+- Payments are processed securely via Stripe with instant post-payment PDF download.
+
+## Niche 1: AI & Automation ($7 each | Bundle $19)
+1. **The AI Prompt Vault (`ai-prompt-vault-pro`):** 200+ battle-tested prompts using CO-STAR and RACE frameworks.
+2. **No-Code AI Automation Blueprint (`ai-automation-workflows`):** 15 ready workflows for Make & n8n connecting Gmail, Sheets, Stripe, and AI.
+3. **The AI Content Factory (`ai-content-factory`):** System to produce 30 days of posts, Reels scripts, and X threads in 60 minutes.
+4. **AI E-Commerce Accelerator (`ai-ecommerce-assistant`):** Product page SEO copy, objection macros, and abandoned cart emails.
+5. **Commercial AI Visuals Guide (`ai-image-prompts-studio`):** 120+ studio mockup & ad creative prompts with lighting/lens glossaries.
+6. **Solo Founder AI OS (`ai-freelancer-sop-kit`):** Automated SOPs, meeting-to-action briefs, and daily prioritization.
+
+## Niche 2: Digital Marketing ($7 each | Bundle $19)
+1. **90-Day Growth & Content Marketing Playbook (`marketing-90day-playbook`):** 40/40/20 full-funnel architecture and KPI benchmarks.
+2. **The Viral Hook Bank (`marketing-viral-hooks-vault`):** 100+ scroll-stopping openers for Meta, TikTok, and landing pages.
+3. **Profitable Meta & TikTok Ads Blueprint (`marketing-meta-tiktok-ads`):** 3x3 creative testing, kill/scale rules, and ROAS diagnostics.
+4. **Automated Email Sequences Pack (`marketing-email-sequences`):** 12 ready-to-send Welcome, Launch, and Cart Recovery flows.
+5. **Modern SEO & Organic Traffic Checklist (`marketing-seo-traffic-kit`):** Buyer-intent keywords, on-page SEO, and internal linking.
+6. **High-Converting Landing Page Anatomy (`marketing-landing-page-cro`):** 9 conversion sections, price anchoring, and mobile CRO.
+
+## Niche 3: Design & Branding ($7 each | Bundle $19)
+1. **Modern Brand Kit & Social Design System (`brand-design-kit-pro`):** 60-30-10 color palettes, bilingual font pairings, and asset dimensions.
+2. **High-Retention Social Carousel Layouts (`design-social-carousel-system`):** 4:5 Instagram & LinkedIn PDF carousel blueprints.
+3. **Modern UI/UX Design System (`design-ui-ux-checklist`):** 8px spacing grid, card elevation, and RTL/LTR logical CSS.
+4. **Canva Speed-Design Playbook (`design-canva-shortcuts-pack`):** 80+ secret element keywords and keyboard shortcuts.
+5. **Digital Product & eBook Layout Guide (`design-ebook-pdf-formatter`):** A4 margins, callout boxes, and scannable PDF formatting.
+6. **High-CTR Ad Creative Playbook (`design-ad-creative-playbook`):** Us vs. Them, Feature Callout, and 20% text-density rules.
+
+## Niche 4: Business Templates ($7 each | Bundle $19)
+1. **All-in-One Freelancer & Small Business OS (`business-os-templates`):** Executive dashboard, Stripe-ready invoices, and CRM pipeline.
+2. **Winning Client Proposal Templates (`business-winning-proposals`):** 3-tier anchored pricing and scope boundaries.
+3. **Small Business Finance & Smart Pricing (`business-finance-cashflow-kit`):** Break-even calculator, 50/30/20 rule, and cash runway.
+4. **Service Agreement & NDA Templates Pack (`business-client-contracts-pack`):** MSA, mutual NDA, IP transfer, and Change Request addendum.
+5. **Quarterly OKR Planner & KPI Scorecard (`business-kpi-okr-planner`):** 90-day Objectives, Key Results, and 15-minute Friday review.
+6. **Digital Product Launch Roadmap (`business-launch-roadmap-kit`):** 30-step checklist from validation to first 100 customers.

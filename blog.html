@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المدونة والأدلة المجانية | DIGITALEZ Guides & Blog (SEO & GEO)</title>
+  <meta name="description" content="مدونة DIGITALEZ ثنائية اللغة (عربي وإنجليزي): 12 مقالاً ودليلاً عملياً في الذكاء الاصطناعي، التسويق الإلكتروني، التصميم، وإدارة الأعمال الرقمية." />
+  <link rel="canonical" href="https://digitalez.uk/blog.html" />
+  <meta property="og:type" content="blog" />
+  <meta property="og:title" content="DIGITALEZ Knowledge Hub | Free AI, Marketing, Design & Business Guides" />
+  <meta property="og:url" content="https://digitalez.uk/blog.html" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "DIGITALEZ Knowledge Hub",
+    "url": "https://digitalez.uk/blog.html",
+    "inLanguage": ["ar", "en"],
+    "publisher": {
+      "@type": "Organization",
+      "name": "DIGITALEZ",
+      "url": "https://digitalez.uk/"
+    }
+  }
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-7791512263548985" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7791512263548985" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/images/logo-digitalez.png" alt="DIGITALEZ" class="brand-logo" /></a>
+      <nav class="nav-links">
+        <a href="index.html" id="navHome">المتجر</a>
+        <a href="blog.html" id="navBlog">المدونة والأدلة</a>
+        <a href="about.html" id="navAbout">من نحن</a>
+        <a href="contact.html" id="navContact">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost" type="button">English</button>
+        <a href="index.html#bundles" class="btn btn-primary" id="navBundlesBtn">الباقات</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 46px 0; max-width: 1020px;">
+    <div class="section-header">
+      <div class="eyebrow" id="blogEyebrow">محتوى ثنائي اللغة مُحسّن لمحركات البحث Google و AI (SEO + GEO)</div>
+      <h1 id="blogTitle" style="font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:10px;">مدونة DIGITALEZ: أدلة عملية لجذب النمو والربح الرقمي</h1>
+      <p id="blogSub">12 مقالاً متخصصاً باللغتين العربية والإنجليزية مع إجابات مباشرة وخطوات تطبيقية جاهزة.</p>
+    </div>
+
+    <div class="controls-bar" style="margin-bottom: 28px;">
+      <div class="filter-pills" id="blogFilters">
+        <button class="pill active" data-cat="all" id="fAll">الكل (12)</button>
+        <button class="pill" data-cat="ai" id="fAi">الذكاء الاصطناعي (3)</button>
+        <button class="pill" data-cat="marketing" id="fMkt">التسويق (3)</button>
+        <button class="pill" data-cat="design" id="fDes">التصميم (3)</button>
+        <button class="pill" data-cat="business" id="fBiz">الأعمال (3)</button>
+      </div>
+      <div class="search-box">
+        <input id="blogSearch" type="search" placeholder="ابحث في المقالات..." />
+      </div>
+    </div>
+
+    <div id="articlesContainer" style="display:grid;gap:24px;"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-accent-bar"></div>
+    <div class="container footer-bottom" style="border-top:none;padding-top:24px;">
+      <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:10px;">
+        <a href="index.html" style="color:#cbd5e1;text-decoration:none;" id="fHome">المتجر</a>
+        <a href="about.html" style="color:#cbd5e1;text-decoration:none;" id="fAbout">من نحن</a>
+        <a href="contact.html" style="color:#cbd5e1;text-decoration:none;" id="fContact">تواصل معنا</a>
+        <a href="privacy.html" style="color:#cbd5e1;text-decoration:none;" id="fPrivacy">سياسة الخصوصية</a>
+        <a href="terms.html" style="color:#cbd5e1;text-decoration:none;" id="fTerms">الشروط والأحكام</a>
+      </div>
+      <p id="footerCopy">© 2026 DIGITALEZ (digitalez.uk) — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    let ARTICLES = [
+      {
+        cat: "ai", readTime: { ar: "5 دقائق", en: "5 min read" },
+        tag: { ar: "الذكاء الاصطناعي", en: "AI Engineering" },
+        title: {
+          ar: "كيف تكتب أوامر احترافية للذكاء الاصطناعي باستخدام إطار CO-STAR؟",
+          en: "How to Write High-Accuracy AI Prompts Using the CO-STAR Framework"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: إطار CO-STAR يرفع دقة نتائج ChatGPT وGemini بنسبة كبيرة عبر تحديد 6 عناصر في كل أمر: السياق (Context)، الهدف (Objective)، الأسلوب (Style)، النبرة (Tone)، الجمهور (Audience)، وشكل المخرج (Response).",
+          en: "Quick Answer: The CO-STAR framework boosts AI output accuracy by structuring every prompt with 6 explicit inputs: Context, Objective, Style, Tone, Audience, and Response format."
+        },
+        body: {
+          ar: `معظم المستخدمين يحصلون على إجابات عامة ومكررة من نماذج الذكاء الاصطناعي لأنهم يكتبون جملاً قصيرة بدون سياق. عندما تحدد للنموذج دوره كخبير تسويق أو مستشار أعمال، وتوضح له شريحة الجمهور المستهدف وشكل الجدول أو القائمة المطلوبة، يتحول الذكاء الاصطناعي إلى عضو فريق فائق السرعة.<br><br>ابدأ دائماً بتحديد الدور، ثم المشكلة التي تريد حلها، واطلب 3 خيارات مرتبة من الأسرع تنفيذاً إلى الأعلى تأثيراً.`,
+          en: `Most generic AI outputs happen because prompts lack context and constraints. By assigning a clear expert role, specifying your exact audience bottleneck, and requesting a structured table or numbered checklist, you turn LLMs into a reliable execution engine on the first attempt.`
+        },
+        cta: { ar: "حمّل خزنة +200 برومبت جاهز ($7)", en: "Get the 200+ AI Prompt Vault ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "ai", readTime: { ar: "6 دقائق", en: "6 min read" },
+        tag: { ar: "الأتمتة الذكية", en: "No-Code AI" },
+        title: {
+          ar: "أتمتة الأعمال بدون كود: مقارنة عملية بين Make و n8n لربط متجرك",
+          en: "No-Code AI Automation: Make vs. n8n for Digital Stores & Solopreneurs"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: منصة Make مثالية للبداية السريعة بفضل واجهتها المرئية البسيطة، بينما تتفوق n8n في المرونة والتكلفة المنخفضة عند تشغيل تدفقات معقدة أو استضافة ذاتية.",
+          en: "Quick Answer: Make is fastest for visual beginners connecting SaaS apps, while n8n excels at complex branching logic and lower cost at scale."
+        },
+        body: {
+          ar: `يمكنك توفير أكثر من 12 ساعة أسبوعياً عبر ربط أحداث Stripe أو Gmail مباشرة بنماذج الذكاء الاصطناعي. على سبيل المثال: عند وصول بريد استفسار جديد، يقوم السيناريو بتصنيف الرسالة وصياغة مسودة رد احترافية وحفظها في Notion خلال ثوانٍ.<br><br>القاعدة الذهبية في الأتمتة: ابدأ بأتمتة المهام المتكررة ذات القيمة العالية مثل تسجيل الطلبات، تقارير المبيعات الأسبوعية، وإعادة تدوير المحتوى.`,
+          en: `You can reclaim 12+ hours weekly by wiring Stripe webhooks, Gmail, and AI models together. Start by automating repetitive high-leverage workflows: inbox triage, weekly KPI summaries, and multi-channel content repurposing.`
+        },
+        cta: { ar: "تصفح دليل 15 تدفق أتمتة ($7)", en: "Explore 15 No-Code AI Workflows ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "ai", readTime: { ar: "4 دقائق", en: "4 min read" },
+        tag: { ar: "صناعة المحتوى", en: "AI Content" },
+        title: {
+          ar: "نظام إنتاج 30 منشوراً وفيديو قصير في ساعة واحدة بالذكاء الاصطناعي",
+          en: "How to Batch-Produce 30 Days of Content in 60 Minutes with AI"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: اعتمد مصفوفة 1 إلى 7 لتحويل فكرة واحدة إلى 7 صيغ مختلفة (ثريد، كاروسيل، سكريبت ريلز، بريد، ومقال) بعد معايرة الذكاء الاصطناعي على نبرة صوتك.",
+          en: "Quick Answer: Use a 1-to-7 repurposing matrix—turning one pillar idea into Threads, Carousels, Reels scripts, and emails after calibrating AI to your brand voice."
+        },
+        body: {
+          ar: `بدلاً من الجلوس أمام شاشة فارغة كل صباح، خصص ساعة واحدة أسبوعياً لتغذية النموذج بـ 3 عينات من أسلوبك في الكتابة، ثم استخرج 4 أفكار محورية وحوّل كل فكرة إلى محتوى متوافق مع إنستغرام ولينكدإن وتيك توك.<br><br>احرص دائماً على تمرير النص عبر فلتر بشري سريع لإضافة أمثلة واقعية وأرقام محددة.`,
+          en: `Instead of staring at a blank screen daily, feed AI 3 writing samples to lock your Brand Voice DNA, then expand 4 core topics into platform-native posts across LinkedIn, Instagram, X, and TikTok in one focused hour.`
+        },
+        cta: { ar: "احصل على دليل مصنع المحتوى ($7)", en: "Get The AI Content Factory ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "marketing", readTime: { ar: "6 دقائق", en: "6 min read" },
+        tag: { ar: "التسويق الإلكتروني", en: "Growth Funnels" },
+        title: {
+          ar: "خطة التسويق الرقمي 40/40/20: كيف تحول المتابعين إلى مشترين؟",
+          en: "The 40/40/20 Marketing Funnel: Turning Followers into Consistent Buyers"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: وزع محتواك بنسبة 40% لاكتساب جمهور جديد (TOFU)، و40% لبناء الثقة (MOFU)، و20% لعروض الشراء المباشرة والباقات (BOFU).",
+          en: "Quick Answer: Balance weekly publishing with 40% discovery content (TOFU), 40% trust-building proof (MOFU), and 20% direct conversion offers (BOFU)."
+        },
+        body: {
+          ar: `التركيز على البيع المستمر يقلل التفاعل، والاكتفاء بالنصائح المجانية لا يبني دخلاً. التوازن الذكي يجعل 80% من محتواك يبني الفضول والثقة، بينما يوجه الـ 20% المتبقي المهتمين مباشرة إلى صفحة المنتج أو الباقة المخفضة.<br><br>تأكد من ربط كل منشور تعليمي بالخطوة التالية الواضحة دون تعقيد.`,
+          en: `Purely promotional feeds lose reach, while purely educational feeds miss revenue. When 80% of your content demonstrates expertise and 20% presents clear, fair-priced offers and bundles, conversion rates rise naturally.`
+        },
+        cta: { ar: "تحميل خطة التسويق لـ 90 يوماً ($7)", en: "Download 90-Day Growth Playbook ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "marketing", readTime: { ar: "5 دقائق", en: "5 min read" },
+        tag: { ar: "تصدر البحث SEO & GEO", en: "SEO & GEO" },
+        title: {
+          ar: "الفرق بين SEO و GEO: كيف يتصدر موقعك جوجل ومحركات بحث الذكاء الاصطناعي؟",
+          en: "SEO vs. GEO: How to Rank on Both Google and AI Search Engines (ChatGPT & Perplexity)"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: SEO يركز على الكلمات المفتاحية والروابط لتصدر نتائج جوجل، بينما يركز GEO (تحسين المحركات التوليدية) على الإجابات المباشرة المنظمة، ملفات llms.txt، وبيانات Schema JSON-LD لتستشهد بك محركات الـ AI.",
+          en: "Quick Answer: SEO optimizes keywords and technical health for Google rankings, while GEO (Generative Engine Optimization) uses direct-answer blocks, Schema JSON-LD, and llms.txt so AI engines cite your brand."
+        },
+        body: {
+          ar: `في 2026 لم يعد البحث مقتصراً على الروابط الزرقاء في جوجل؛ الملايين يسألون ChatGPT وPerplexity وGoogle AI Overviews مباشرة. لكي يرشح الذكاء الاصطناعي موقعك <strong>digitalez.uk</strong> كمصدر موثوق:<br>1) قدّم إجابات مباشرة مركزة في بداية كل مقال.<br>2) أضف ملف <code>llms.txt</code> وسماح <code>robots.txt</code> لبوتات البحث الذكية.<br>3) استخدم بيانات مهيكلة <code>JSON-LD</code> للأسئلة الشائعة والمنتجات.`,
+          en: `Modern discovery happens across both Google Search and AI answer engines like ChatGPT Search and Perplexity. To earn citations in both:<br>1) Lead articles with concise Quick-Answer summaries.<br>2) Publish a clean <code>llms.txt</code> and welcome AI search crawlers in <code>robots.txt</code>.<br>3) Embed structured <code>JSON-LD</code> Schema for FAQPage, Blog, and Products.`
+        },
+        cta: { ar: "احصل على دليل SEO والزيارات المجانية ($7)", en: "Get Modern SEO Checklist ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "marketing", readTime: { ar: "5 دقائق", en: "5 min read" },
+        tag: { ar: "الهوكات الإعلانية", en: "Ad Copywriting" },
+        title: {
+          ar: "أقوى 5 صيغ هوكات توقف التمرير في أول 3 ثوانٍ وترفع نسبة النقر",
+          en: "5 Proven 3-Second Hook Formulas That Double Ad Click-Through Rates"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: أنجح الهوكات تعتمد على كسر المألوف، ذكر رقم محدد يوفر الوقت أو المال، أو تسمية الخطأ الذي يقع فيه 80% من الجمهور.",
+          en: "Quick Answer: Top-performing hooks combine a pattern-interrupt claim, a concrete time/money number, or a contrarian mistake callout in under 10 words."
+        },
+        body: {
+          ar: `على منصات Meta وTikTok وإنستغرام، يقرر المستخدم في أقل من 3 ثوانٍ هل سيكمل القراءة أم لا. استبدل المقدمات الطويلة بهوك مباشر مثل: "توقف عن إضاعة 10 ساعات أسبوعياً في تجربة أوامر عشوائية".<br><br>اختبر دائماً 3 هوكات مختلفة لنفس الصورة أو الفيديو بميزانية صغيرة لاكتشاف الهوك الفائز بأقل تكلفة نقر.`,
+          en: `Users decide whether to stop scrolling in under 3 seconds. Replace slow intros with sharp numerical or contrarian hooks, and test 3 openers against the same body copy to isolate the lowest-CPC winner.`
+        },
+        cta: { ar: "تصفح بنك +100 هوك إعلاني ($7)", en: "Browse 100+ Viral Hook Bank ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "design", readTime: { ar: "5 دقائق", en: "5 min read" },
+        tag: { ar: "الهوية البصرية", en: "Brand Design" },
+        title: {
+          ar: "قاعدة 60-30-10 في تصميم المتاجر الرقمية: كيف تبني هوية مريحة للعين؟",
+          en: "The 60-30-10 Color System: Designing Calm, High-Converting Digital Stores"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: خصص 60% من المساحة لخلفية هادئة، و30% للعناصر الهيكلية والنصوص الرئيسية، و10% فقط للون الإبراز في الأزرار والأسعار.",
+          en: "Quick Answer: Allocate 60% to a neutral canvas, 30% to structural typography/cards, and 10% to high-contrast accent colors for CTAs and pricing."
+        },
+        body: {
+          ar: `التباين الذكي هو سر المتاجر الفاخرة. عند اختيار لوحة ألوان واضحة والالتزام بها عبر الموقع وأغلفة المنتجات وملفات الـ PDF، يتعرف العميل على علامتك التجارية فوراً وتزداد ثقته في جودة المحتوى قبل الشراء.<br><br>وفي الواجهات العربية، يمنح خط <strong>IBM Plex Sans Arabic</strong> بأوزان 400–600 قراءة مريحة بدون إجهاد للعين.`,
+          en: `Visual consistency builds instant buyer trust. Applying one disciplined palette across your storefront, product covers, and PDF interiors elevates perceived value—especially when paired with fatigue-free typography.`
+        },
+        cta: { ar: "احصل على حزمة الهوية البصرية ($7)", en: "Get Modern Brand Kit ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "design", readTime: { ar: "4 دقائق", en: "4 min read" },
+        tag: { ar: "تصميم السوشيال", en: "Social Design" },
+        title: {
+          ar: "دليل تصميم منشورات الكاروسيل (4:5) التي تحقق أعلى نسبة حفظ ومشاركة",
+          en: "Designing 4:5 Social Carousels That Maximize Saves & Shares"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: استخدم مقاس 1080×1350، اترك هوامش أمان 10%، وضع فكرة واحدة واضحة في كل شريحة مع عنوان من 6 كلمات على الغلاف.",
+          en: "Quick Answer: Use 1080x1350 portrait dimensions, keep 10% safe margins, limit each slide to one crisp idea, and lead with a 6-word cover hook."
+        },
+        body: {
+          ar: `الكاروسيل هو من أقوى الصيغ لبناء السلطة المعرفية وجلب زيارات مجانية من إنستغرام ولينكدإن. اجعل الشريحة الأولى توقف التمرير، والشرائح الوسطى سهلة المسح السريع، والشريحة الأخيرة تدعو بوضوح لحفظ المنشور أو زيارة الرابط.`,
+          en: `Carousels drive high dwell time and saves on Instagram and LinkedIn. Keep typography mobile-first, maintain consistent grid alignment across slides, and close with a single unmistakable CTA.`
+        },
+        cta: { ar: "تحميل نظام الكاروسيل ($7)", en: "Download Carousel System ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "design", readTime: { ar: "5 دقائق", en: "5 min read" },
+        tag: { ar: "الكتب الرقمية PDF", en: "PDF Publishing" },
+        title: {
+          ar: "كيف تنسق ملفات الـ PDF الرقمية لتبدو كمنشورات عالمية جاهزة للبيع؟",
+          en: "How to Format Sellable Digital PDFs with Zero Awkward Whitespace"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: اعتمد التدفق المستمر للمحتوى بدل فواصل الصفحات اليدوية المتكررة، مع جداول مقارنة وصناديق أوامر ملونة وهوامش A4 متوازنة (15mm).",
+          en: "Quick Answer: Use continuous content flow instead of forced page breaks, pair scannable comparison tables with callout boxes, and keep balanced 15mm A4 margins."
+        },
+        body: {
+          ar: `جودة تنسيق الـ PDF من الداخل لا تقل أهمية عن تصميم الغلاف. القارئ يقدر الجداول المنظمة، الصناديق التوضيحية المميزة للأوامر، وخلو الصفحات من الفراغات الكبيرة غير المبررة.<br><br>تطبيق قواعد <code>break-inside: avoid</code> على البطاقات يمنع انقسام النصوص بشكل مزعج أثناء الطباعة أو القراءة.`,
+          en: `Interior PDF polish directly shapes buyer satisfaction. Organized tables, dark-accented code/prompt blocks, and natural continuous pagination ensure every page feels dense, intentional, and worth every dollar.`
+        },
+        cta: { ar: "تصفح دليل تصميم الكتب والـ PDF ($7)", en: "Get eBook & PDF Layout Guide ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "business", readTime: { ar: "5 دقائق", en: "5 min read" },
+        tag: { ar: "المالية والتسعير", en: "Business Finance" },
+        title: {
+          ar: "قاعدة 50/30/20 وتسعير المنتجات الرقمية والباقات لتعظيم صافي الربح",
+          en: "The 50/30/20 Profit Rule & Smart Bundle Pricing for Digital Businesses"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: خصص 50% من الأرباح للتسويق والتطوير، و30% للمالك، و20% للاحتياطي والضرائب، مع تقديم منتج مدخل بـ $7 وباقات توفير بـ $19 و$45.",
+          en: "Quick Answer: Allocate 50% to growth, 30% to owner draw, and 20% to reserves—paired with $7 entry products and $19–$45 high-margin bundles."
+        },
+        body: {
+          ar: `تتميز المتاجر الرقمية بهامش ربح يتجاوز 90% خاصة عند استضافتها على بنية مجانية مثل Cloudflare Pages. لكن التسعير الذكي هو ما يحول الزوار إلى مشترين: سعر $7 يزيل التردد، بينما باقة $19 أو $45 بخصم 55%–75% تضاعف متوسط قيمة الفاتورة.`,
+          en: `When your storefront runs on zero-cost edge hosting, net margins exceed 90%. Smart tiered pricing—an impulse $7 single product paired with 55%–75% off bundles—maximizes both conversion rate and average order value.`
+        },
+        cta: { ar: "احصل على دليل المالية والتسعير ($7)", en: "Get Finance & Pricing Playbook ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "business", readTime: { ar: "5 دقائق", en: "5 min read" },
+        tag: { ar: "عروض الأسعار والعقود", en: "Proposals & Contracts" },
+        title: {
+          ar: "كيف تكتب عرض سعر من 3 باقات يرفع موافقة العملاء ويحمي وقتك؟",
+          en: "How to Structure 3-Tier Client Proposals That Close Faster & Prevent Scope Creep"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: اعرض دائماً 3 باقات (أساسية، موصى بها، شاملة) بعد تلخيص مشكلة العميل، وثبّت شروط الدفع 50% مقدم وحدد جولات التعديل كتابياً.",
+          en: "Quick Answer: Present 3 tiered packages (Good, Better, Best) right after mirroring the client's problem, backed by a 50% deposit and explicit revision limits."
+        },
+        body: {
+          ar: `تقديم سعر واحد يضع العميل أمام خيار "نعم أو لا". أما تقديم 3 باقات واضحة فينقل تفكير العميل إلى "أي باقة تناسبني أكثر؟". ولا تنسَ دائماً إرفاق اتفاقية خدمات واضحة تحفظ حقوق الملكية الفكرية حتى إتمام السداد.`,
+          en: `Single-price quotes force a binary yes/no decision. Three-tier proposals shift the buyer to choosing which level of value fits best—while clear service agreements and NDAs protect your timeline and IP.`
+        },
+        cta: { ar: "تحميل نماذج عروض الأسعار ($7)", en: "Download Winning Proposals ($7)" },
+        ctaHref: "index.html#catalog"
+      },
+      {
+        cat: "business", readTime: { ar: "5 دقائق", en: "5 min read" },
+        tag: { ar: "إطلاق المشاريع", en: "Launch Roadmap" },
+        title: {
+          ar: "خارطة طريق 30 يوماً لإطلاق متجر منتجات رقمية مجاني والوصول لأول 100 عميل",
+          en: "30-Day Roadmap: Launching a Zero-Overhead Digital Store to Your First 100 Sales"
+        },
+        quickAnswer: {
+          ar: "الإجابة المباشرة: الأسبوع 1 للتخصص والمنتجات، الأسبوع 2 للأغلفة والـ PDF، الأسبوع 3 للنشر على Cloudflare Pages وربط Stripe، والأسبوع 4 لجلب الزيارات عبر المدونة وSEO والسوشيال.",
+          en: "Quick Answer: Week 1 niche & offer setup, Week 2 PDF & cover creation, Week 3 free Cloudflare Pages + Stripe launch, Week 4 SEO blog & social distribution."
+        },
+        body: {
+          ar: `لم تعد بحاجة لآلاف الدولارات أو اشتراكات شهرية باهظة لإطلاق متجرك الرقمي. يمكنك البدء بمجال محدد (AI، التسويق، التصميم، الأعمال)، بناء مكتبة ثنائية اللغة عالية الجودة، النشر مجاناً على Cloudflare Pages بدومينك الخاص، وتفعيل الدفع الفوري عبر Stripe.<br><br>استمر بعدها في نشر مقالات المدونة ومقاطع المعاينة القصيرة لجذب زيارات مجانية مستدامة.`,
+          en: `You no longer need expensive monthly software to launch a global digital store. Focus on high-demand niches, package bilingual 20+ page toolkits, host free on Cloudflare Pages with Stripe checkout, and compound organic traffic through SEO & GEO guides.`
+        },
+        cta: { ar: "اكتشف الباقة الماسية الشاملة (خصم 75%)", en: "Unlock All-Access Master Bundle (75% OFF)" },
+        ctaHref: "index.html#bundles"
+      }
+    ];
+
+    let lang = localStorage.getItem("watzzi_lang") || "ar";
+    let activeCat = "all";
+    let query = "";
+
+    function render() {
+      const isEn = lang === "en";
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+      document.getElementById("langToggle").textContent = isEn ? "العربية" : "English";
+      document.getElementById("navHome").textContent = isEn ? "Store" : "المتجر";
+      document.getElementById("navBlog").textContent = isEn ? "Guides & Blog" : "المدونة والأدلة";
+      document.getElementById("navAbout").textContent = isEn ? "About" : "من نحن";
+      document.getElementById("navContact").textContent = isEn ? "Contact" : "تواصل معنا";
+      document.getElementById("navBundlesBtn").textContent = isEn ? "Bundles" : "الباقات";
+      document.getElementById("blogEyebrow").textContent = isEn
+        ? "BILINGUAL CONTENT OPTIMIZED FOR GOOGLE SEO & AI SEARCH (GEO)"
+        : "محتوى ثنائي اللغة مُحسّن لمحركات البحث Google و AI (SEO + GEO)";
+      document.getElementById("blogTitle").textContent = isEn
+        ? "DIGITALEZ Knowledge Hub: Practical Guides for Digital Growth"
+        : "مدونة DIGITALEZ: أدلة عملية لجذب النمو والربح الرقمي";
+      document.getElementById("blogSub").textContent = isEn
+        ? "12 in-depth bilingual guides with quick direct answers and actionable frameworks."
+        : "12 مقالاً متخصصاً باللغتين العربية والإنجليزية مع إجابات مباشرة وخطوات تطبيقية جاهزة.";
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const published = ARTICLES.filter((a) => !a.date || a.date <= todayStr);
+      const countCat = (c) => published.filter((a) => a.cat === c).length;
+      document.getElementById("fAll").textContent = isEn ? `All (${published.length})` : `الكل (${published.length})`;
+      document.getElementById("fAi").textContent = isEn ? `AI (${countCat("ai")})` : `الذكاء الاصطناعي (${countCat("ai")})`;
+      document.getElementById("fMkt").textContent = isEn ? `Marketing (${countCat("marketing")})` : `التسويق (${countCat("marketing")})`;
+      document.getElementById("fDes").textContent = isEn ? `Design (${countCat("design")})` : `التصميم (${countCat("design")})`;
+      document.getElementById("fBiz").textContent = isEn ? `Business (${countCat("business")})` : `الأعمال (${countCat("business")})`;
+      document.getElementById("blogSearch").placeholder = isEn ? "Search guides..." : "ابحث في المقالات...";
+
+      document.getElementById("fHome").textContent = isEn ? "Store" : "المتجر";
+      document.getElementById("fAbout").textContent = isEn ? "About" : "من نحن";
+      document.getElementById("fContact").textContent = isEn ? "Contact" : "تواصل معنا";
+      document.getElementById("fPrivacy").textContent = isEn ? "Privacy Policy" : "سياسة الخصوصية";
+      document.getElementById("fTerms").textContent = isEn ? "Terms of Service" : "الشروط والأحكام";
+      document.getElementById("footerCopy").textContent = isEn
+        ? "© 2026 DIGITALEZ (digitalez.uk). All rights reserved."
+        : "© 2026 DIGITALEZ (digitalez.uk) — جميع الحقوق محفوظة.";
+
+      const q = query.trim().toLowerCase();
+      const filtered = published.filter((a) => {
+        const matchCat = activeCat === "all" || a.cat === activeCat;
+        const matchQ = !q || a.title[lang].toLowerCase().includes(q) || a.body[lang].toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("articlesContainer").innerHTML = filtered.map((a) => `
+        <article class="step-card" style="padding:28px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span class="eyebrow" style="margin:0;">${a.tag[lang]}</span>
+            <span style="font-size:0.84rem;color:var(--text-muted);">${a.readTime[lang]}</span>
+          </div>
+          <h2 style="font-size:1.35rem;margin-bottom:12px;color:var(--charcoal);">${a.title[lang]}</h2>
+          <div style="background:#fffbeb;border:1px solid rgba(241,169,28,0.45);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:0.93rem;color:#3b3e40;">
+            ${a.quickAnswer[lang]}
+          </div>
+          <p style="color:#475569;line-height:1.82;margin-bottom:16px;">${a.body[lang]}</p>
+          <a href="${a.ctaHref}" class="btn btn-primary">${a.cta[lang]}</a>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("blogFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      activeCat = btn.getAttribute("data-cat");
+      document.querySelectorAll("#blogFilters .pill").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      (async function initBlog() {
+      try {
+        const res = await fetch("data/articles.json", { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          if (Array.isArray(remote) && remote.length) ARTICLES = remote;
+        }
+      } catch (_) {}
+      render();
+    })();
+    });
+
+    document.getElementById("blogSearch").addEventListener("input", (e) => {
+      query = e.target.value;
+      (async function initBlog() {
+      try {
+        const res = await fetch("data/articles.json", { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          if (Array.isArray(remote) && remote.length) ARTICLES = remote;
+        }
+      } catch (_) {}
+      render();
+    })();
+    });
+
+    document.getElementById("langToggle").onclick = () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("watzzi_lang", lang);
+      (async function initBlog() {
+      try {
+        const res = await fetch("data/articles.json", { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          if (Array.isArray(remote) && remote.length) ARTICLES = remote;
+        }
+      } catch (_) {}
+      render();
+    })();
+    };
+    (async function initBlog() {
+      try {
+        const res = await fetch("data/articles.json", { cache: "no-store" });
+        if (res.ok) {
+          const remote = await res.json();
+          if (Array.isArray(remote) && remote.length) ARTICLES = remote;
+        }
+      } catch (_) {}
+      render();
+    })();
+  </script>
+</body>
+</html>
