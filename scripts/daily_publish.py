@@ -1,8 +1,7 @@
 """
 Automated Daily SEO + GEO Bilingual Article Publisher for DIGITALEZ (digitalez.uk)
-Tries GitHub Models (free via GITHUB_TOKEN) and falls back automatically to free Pollinations AI.
-Generates 1 high-search, AdSense-safe bilingual article per run, appends to data/articles.json,
-and updates sitemap.xml.
+Uses free Pollinations OpenAI-compatible API (and optional GitHub Models) with
+bulletproof tag-based parsing (never fails on JSON quote escaping!).
 """
 import json
 import os
@@ -17,52 +16,42 @@ QUEUE_PATH = ROOT / "scripts" / "keywords_queue.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 
 def build_prompt(topic: dict) -> str:
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return f"""
 You are a senior bilingual (Arabic & English) SEO & GEO content strategist for DIGITALEZ (digitalez.uk).
 Write ONE high-value, AdSense-safe, original educational article targeting:
-- English keyword: "{topic['keywordEn']}"
-- Arabic keyword: "{topic['keywordAr']}"
-- Category: "{topic['cat']}"
+- English keyword: {topic['keywordEn']}
+- Arabic keyword: {topic['keywordAr']}
 
 Requirements:
-1. Strong, scroll-stopping SEO title (in both AR and EN).
-2. A concise "Quick Answer / الإجابة المباشرة" summary (2-3 sentences) optimized for AI search engines (GEO).
-3. Rich, practical, AdSense-compliant body (at least 450 words in English and 450 words in Arabic, formatted with clean HTML <p>, <h3>, <ul><li> tags, zero fluff, actionable steps).
-4. A short CTA button label linking to the matching DIGITALEZ toolkit.
+- Strong, scroll-stopping SEO titles in Arabic and English.
+- Concise 2-sentence Quick Answer summary for AI search engines (GEO).
+- Rich, practical body (~450+ words in Arabic and ~450+ words in English) formatted with clean HTML <p>, <h3>, <ul><li> tags.
 
-Return STRICT valid JSON only (no markdown fences) with this exact structure:
-{{
-  "cat": "{topic['cat']}",
-  "date": "{today}",
-  "readTime": {{ "ar": "6 دقائق", "en": "6 min read" }},
-  "tag": {{ "ar": "دليل تطبيقي", "en": "Action Guide" }},
-  "title": {{ "ar": "...", "en": "..." }},
-  "quickAnswer": {{ "ar": "...", "en": "..." }},
-  "body": {{ "ar": "...", "en": "..." }},
-  "cta": {{ "ar": "تصفح الدليل الكامل ($7)", "en": "Explore Full Toolkit ($7)" }},
-  "ctaHref": "{topic.get('ctaHref', 'index.html#catalog')}"
-}}
+Output using EXACTLY these tags (no JSON, no markdown code blocks):
+[TITLE_AR]Arabic title here[/TITLE_AR]
+[TITLE_EN]English title here[/TITLE_EN]
+[QUICK_AR]الإجابة المباشرة: ...[/QUICK_AR]
+[QUICK_EN]Quick Answer: ...[/QUICK_EN]
+[BODY_AR]<p>...</p>[/BODY_AR]
+[BODY_EN]<p>...</p>[/BODY_EN]
 """
 
 
-def parse_json_safe(raw: str) -> dict:
-    raw = raw.strip()
-    m = re.search(r"\{[\s\S]*\}", raw)
+def extract_tag(text: str, tag: str) -> str:
+    m = re.search(rf"\[{tag}\]([\s\S]*?)\[/{tag}\]", text, re.IGNORECASE)
     if not m:
-        raise ValueError(f"No JSON object in response: {raw[:200]}")
-    return json.loads(m.group(0))
+        raise ValueError(f"Missing tag [{tag}] in model output")
+    return m.group(1).strip()
 
 
-def call_openai_compatible(url: str, model: str, prompt: str, token: str = "") -> dict:
+def call_llm(url: str, model: str, prompt: str, token: str = "") -> str:
     payload = json.dumps({
         "model": model,
         "messages": [
-            {"role": "system", "content": "Return strict valid JSON only. No markdown fences."},
+            {"role": "system", "content": "Follow the exact [TAG]...[/TAG] output format."},
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.7
@@ -74,27 +63,47 @@ def call_openai_compatible(url: str, model: str, prompt: str, token: str = "") -
 
     req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=90) as resp:
-        text = resp.read().decode("utf-8")
-    if not text.strip():
+        raw = resp.read().decode("utf-8")
+    if not raw.strip():
         raise ValueError(f"Empty response from {url}")
-    data = json.loads(text)
-    content = data["choices"][0]["message"]["content"]
-    return parse_json_safe(content)
+    data = json.loads(raw)
+    return data["choices"][0]["message"]["content"]
 
 
-def generate_article(prompt: str) -> dict:
+def generate_article(topic: dict) -> dict:
+    prompt = build_prompt(topic)
+    text = ""
+
     if GITHUB_TOKEN:
-        for url, model in [
-            ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
-            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
-        ]:
-            try:
-                return call_openai_compatible(url, model, prompt, GITHUB_TOKEN)
-            except Exception as err:
-                print(f"GitHub Models ({url}) skipped: {err}")
+        try:
+            text = call_llm("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini", prompt, GITHUB_TOKEN)
+        except Exception as err:
+            print(f"GitHub Models skipped: {err}")
 
-    # Free zero-key fallback
-    return call_openai_compatible("https://text.pollinations.ai/openai", "openai", prompt)
+    if not text:
+        text = call_llm("https://text.pollinations.ai/openai", "openai", prompt)
+
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return {
+        "cat": topic["cat"],
+        "date": today,
+        "readTime": {"ar": "6 دقائق", "en": "6 min read"},
+        "tag": {"ar": "دليل تطبيقي", "en": "Action Guide"},
+        "title": {
+            "ar": extract_tag(text, "TITLE_AR"),
+            "en": extract_tag(text, "TITLE_EN"),
+        },
+        "quickAnswer": {
+            "ar": extract_tag(text, "QUICK_AR"),
+            "en": extract_tag(text, "QUICK_EN"),
+        },
+        "body": {
+            "ar": extract_tag(text, "BODY_AR"),
+            "en": extract_tag(text, "BODY_EN"),
+        },
+        "cta": {"ar": "تصفح الدليل الكامل ($7)", "en": "Explore Full Toolkit ($7)"},
+        "ctaHref": topic.get("ctaHref", "index.html#catalog"),
+    }
 
 
 def main():
@@ -104,8 +113,7 @@ def main():
         return
 
     topic = queue.pop(0)
-    prompt = build_prompt(topic)
-    article = generate_article(prompt)
+    article = generate_article(topic)
 
     articles = json.loads(ARTICLES_PATH.read_text(encoding="utf-8")) if ARTICLES_PATH.exists() else []
     articles.insert(0, article)
