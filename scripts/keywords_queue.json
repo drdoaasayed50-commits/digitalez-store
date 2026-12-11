@@ -1,14 +1,68 @@
 [
-  { "cat": "ai", "keywordEn": "Best ChatGPT prompts for small business marketing 2026", "keywordAr": "أفضل أوامر ChatGPT لتسويق المشاريع الصغيرة 2026", "ctaHref": "index.html#catalog" },
-  { "cat": "ai", "keywordEn": "How to automate customer support with Gemini and Make", "keywordAr": "كيف تؤتمت خدمة العملاء بالذكاء الاصطناعي وMake", "ctaHref": "index.html#catalog" },
-  { "cat": "marketing", "keywordEn": "High converting landing page checklist for digital products", "keywordAr": "قائمة فحص صفحة الهبوط عالية التحويل للمنتجات الرقمية", "ctaHref": "index.html#catalog" },
-  { "cat": "marketing", "keywordEn": "How to rank in Google AI Overviews and Perplexity (GEO)", "keywordAr": "كيف يتصدر موقعك نتائج بحث الذكاء الاصطناعي GEO", "ctaHref": "index.html#catalog" },
-  { "cat": "design", "keywordEn": "Best Arabic and English font pairings for modern websites", "keywordAr": "أفضل ثنائيات الخطوط العربية والإنجليزية للمواقع العصرية", "ctaHref": "index.html#catalog" },
-  { "cat": "design", "keywordEn": "Instagram carousel dimensions and design tips for higher saves", "keywordAr": "مقاسات وأسرار تصميم كاروسيل إنستغرام لزيادة الحفظ", "ctaHref": "index.html#catalog" },
-  { "cat": "business", "keywordEn": "Freelancer invoice template and payment terms guide", "keywordAr": "دليل تصميم الفواتير الاحترافية وشروط الدفع للمستقلين", "ctaHref": "index.html#catalog" },
-  { "cat": "business", "keywordEn": "How to price digital downloads and bundles for maximum profit", "keywordAr": "استراتيجية تسعير المنتجات الرقمية والباقات لمضاعفة الأرباح", "ctaHref": "index.html#bundles" },
-  { "cat": "ai", "keywordEn": "CO-STAR vs RACE prompt engineering frameworks explained", "keywordAr": "الفرق بين إطار CO-STAR و RACE في هندسة الأوامر", "ctaHref": "index.html#catalog" },
-  { "cat": "marketing", "keywordEn": "Abandoned cart email sequence templates that recover sales", "keywordAr": "قوالب رسائل استرجاع السلات المتروكة لرفع المبيعات", "ctaHref": "index.html#catalog" },
-  { "cat": "design", "keywordEn": "8px UI spacing grid system for clean web design", "keywordAr": "شرح نظام المسافات 8px Grid في تصميم واجهات المستخدم", "ctaHref": "index.html#catalog" },
-  { "cat": "business", "keywordEn": "Quarterly OKR planning template for solo founders", "keywordAr": "نموذج تخطيط الأهداف الربع سنوي OKRs لرواد الأعمال", "ctaHref": "index.html#catalog" }
+  {
+    "cat": "ai",
+    "keywordEn": "How to automate customer support with Gemini and Make",
+    "keywordAr": "كيف تؤتمت خدمة العملاء بالذكاء الاصطناعي وMake",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "marketing",
+    "keywordEn": "High converting landing page checklist for digital products",
+    "keywordAr": "قائمة فحص صفحة الهبوط عالية التحويل للمنتجات الرقمية",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "marketing",
+    "keywordEn": "How to rank in Google AI Overviews and Perplexity (GEO)",
+    "keywordAr": "كيف يتصدر موقعك نتائج بحث الذكاء الاصطناعي GEO",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "design",
+    "keywordEn": "Best Arabic and English font pairings for modern websites",
+    "keywordAr": "أفضل ثنائيات الخطوط العربية والإنجليزية للمواقع العصرية",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "design",
+    "keywordEn": "Instagram carousel dimensions and design tips for higher saves",
+    "keywordAr": "مقاسات وأسرار تصميم كاروسيل إنستغرام لزيادة الحفظ",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "business",
+    "keywordEn": "Freelancer invoice template and payment terms guide",
+    "keywordAr": "دليل تصميم الفواتير الاحترافية وشروط الدفع للمستقلين",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "business",
+    "keywordEn": "How to price digital downloads and bundles for maximum profit",
+    "keywordAr": "استراتيجية تسعير المنتجات الرقمية والباقات لمضاعفة الأرباح",
+    "ctaHref": "index.html#bundles"
+  },
+  {
+    "cat": "ai",
+    "keywordEn": "CO-STAR vs RACE prompt engineering frameworks explained",
+    "keywordAr": "الفرق بين إطار CO-STAR و RACE في هندسة الأوامر",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "marketing",
+    "keywordEn": "Abandoned cart email sequence templates that recover sales",
+    "keywordAr": "قوالب رسائل استرجاع السلات المتروكة لرفع المبيعات",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "design",
+    "keywordEn": "8px UI spacing grid system for clean web design",
+    "keywordAr": "شرح نظام المسافات 8px Grid في تصميم واجهات المستخدم",
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "business",
+    "keywordEn": "Quarterly OKR planning template for solo founders",
+    "keywordAr": "نموذج تخطيط الأهداف الربع سنوي OKRs لرواد الأعمال",
+    "ctaHref": "index.html#catalog"
+  }
 ]

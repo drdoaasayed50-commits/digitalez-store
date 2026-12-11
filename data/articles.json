@@ -1,6 +1,35 @@
 [
   {
     "cat": "ai",
+    "date": "2026-12-11",
+    "readTime": {
+      "ar": "6 دقائق",
+      "en": "6 min read"
+    },
+    "tag": {
+      "ar": "دليل تطبيقي",
+      "en": "Action Guide"
+    },
+    "title": {
+      "ar": "أفضل أوامر ChatGPT لتسويق المشاريع الصغيرة 2026: 12 فكرة جاهزة للاستخدام",
+      "en": "Best ChatGPT Prompts for Small Business Marketing in 2026: 12 Ready-to-Use Ideas"
+    },
+    "quickAnswer": {
+      "ar": "تساعد أفضل أوامر ChatGPT لتسويق المشاريع الصغيرة 2026 على فهم العملاء وإنشاء محتوى مفيد وتخطيط الحملات مع الحفاظ على هوية المشروع. قدّم للذكاء الاصطناعي معلومات واضحة عن جمهورك وأهدافك وقيودك، ثم راجع النتائج قبل نشرها.",
+      "en": "The best ChatGPT prompts for small business marketing in 2026 help you research customers, create useful content, and plan campaigns without losing your brand’s voice. Give ChatGPT clear context, audience details, goals, and constraints, then review every result for accuracy and fit."
+    },
+    "body": {
+      "ar": "<p>لا تملك المشاريع الصغيرة وقتًا أو ميزانية تسويقية بلا حدود. يمكن لـ ChatGPT تحويل فكرة أولية إلى خطة حملة أو منشور اجتماعي أو رسالة بريد إلكتروني، لكن جودة النتيجة تعتمد على التعليمات التي تقدمها. هذه الأوامر نقطة انطلاق لعام 2026؛ عدّلها لتناسب جمهورك، وتحقق من المعلومات، واجعل النص النهائي معبرًا عن مشروعك.</p>\n\n<h3>كيف تحصل على نتائج أفضل؟</h3>\n<p>استبدل المعلومات بين الأقواس بتفاصيل مشروعك. اذكر ما تقدمه، ومن تخدم، وموقعك عند الحاجة، والنبرة المناسبة، والإجراء الذي تريد من القارئ اتخاذه. لا تشارك بيانات العملاء الخاصة أو كلمات المرور أو معلومات الدفع أو أسرار العمل. تعامل مع النص الناتج بوصفه مسودة تحتاج إلى مراجعة، لا بديلًا عن حكمك وخبرتك.</p>\n<ul>\n<li><strong>فهم العملاء:</strong> «أدير [نوع المشروع] في [المدينة]. اذكر خمسة أسئلة قد يطرحها [الجمهور المستهدف] قبل شراء [المنتج أو الخدمة]. ميّز الأسئلة المحتملة عن الافتراضات».</li>\n<li><strong>توضيح القيمة:</strong> «اعتمادًا على معلومات المشروع المؤكدة التالية [أدرج التفاصيل]، اكتب ثلاث جمل تشرح لماذا قد يختارنا [الجمهور]. لا تخترع مزايا أو شهادات أو ضمانات».</li>\n<li><strong>أفكار تحسين الظهور المحلي:</strong",
+      "en": "<p>Small businesses rarely have unlimited time or marketing budgets. ChatGPT can help turn a rough idea into a campaign outline, social post, or customer email—but only when you give it useful direction. These prompts are starting points for 2026; adapt them to your audience, verify factual claims, and make the final copy sound like your business.</p>\n\n<h3>How to get better results</h3>\n<p>Before using a prompt, fill in the details in brackets. Include your location if it matters, what you sell, who you serve, your preferred tone, and the action you want readers to take. Avoid sharing private customer information, passwords, payment details, or confidential business data. Treat generated copy as a draft, not a substitute for your own judgment.</p>\n<ul>\n<li><strong>Customer insight:</strong> “I run [business] in [location]. List five questions [target customers] may ask before buying [product or service]. Separate likely questions from assumptions.”</li>\n<li><strong>Value proposition:</strong> “Using these verified business details [paste details], write three one-sentence explanations of why [audience] might choose us. Don’t invent benefits, credentials, or guarantees.”</li>\n<li><strong>Local SEO ideas:</strong> “Suggest 10 useful article topics for a [type of business] serving [area]. Focus on real customer needs; do not claim that a topic will guarantee search rankings.”</li>\n<li><strong>Social content plan:</strong> “Create a two-week social media plan for [platform] aimed at [audience]. Include a topic, format, and simple call to action for each post. Keep the tone [tone].”</li>\n<li><strong>Short-form post:</strong> “Turn this verified information [paste facts] into a [platform] post under [word limit]. Write naturally, avoid hype, and end with [desired action].”</li>\n<li><strong>Email newsletter:</strong> “Draft a helpful newsletter for [audience] about [topic]. Use a clear subject line, one practical tip, and a gentle invitation to [action]. Don’t invent offers or deadlines.”</li>\n<li><strong>Product description:</strong> “Rewrite this product information [paste details] for [customer type]. Make it easy to scan, explain practical features, and flag any missing information rather than guessing.”</li>\n<li><strong>Frequently asked questions:</strong> “Create draft FAQs from these policies and service details [paste approved information]. Keep answers concise and mark anything that needs confirmation.”</li>\n<li><strong>Campaign brainstorming:</strong> “Suggest five low-cost campaign concepts for [offer or event], aimed at [audience]. For each, list the channel, effort required, and a simple way to measure response.”</li>\n<li><strong>Review response:</strong> “Draft a polite reply to this public review [remove personal details]. Acknowledge the concern without sharing private information or making promises we can’t keep.”</li>\n<li><strong>Content repurposing:</strong> “Turn this approved article [paste text] into a short email, three social posts, and one FAQ. Preserve the facts and label any new claims for review.”</li>\n<li><strong>Campaign check:</strong> “Review this draft campaign [paste copy] for unclear wording, unsupported claims, accessibility, and a missing call to action. Suggest edits without changing the verified facts.”</li>\n</ul>\n\n<h3>Turn prompts into a practical routine</h3>\n<p>Choose one business goal for the month, such as bringing more people to a booking page or explaining a service clearly. Use a prompt to create a first draft, then check it against your actual prices, policies, availability, and brand voice. Ask a colleague or customer to flag confusing wording where practical.</p>\n<p>Publish a small test before investing heavily. Track useful measures that match the goal—such as qualified enquiries, email clicks, or completed bookings—rather than relying only on likes. Compare results over time, but remember that performance can be affected by seasonality, audience size, and many other factors.</p>\n\n<h3>Keep your marketing accurate and human</h3>\n<p>Never rely on ChatGPT to verify current laws, platform rules, prices, statistics, or product claims. Check reliable sources, especially for regulated industries or sensitive topics. Get permission before using customer stories or images, and disclose material relationships where applicable. The strongest prompt is specific; the strongest marketing still reflects real customer needs and a real business behind the message.</p>"
+    },
+    "cta": {
+      "ar": "تصفح الدليل الكامل ($7)",
+      "en": "Explore Full Toolkit ($7)"
+    },
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "ai",
     "readTime": {
       "ar": "5 دقائق",
       "en": "5 min read"
