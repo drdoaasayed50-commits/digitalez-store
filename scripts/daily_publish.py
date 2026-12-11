@@ -1,6 +1,7 @@
 """
 Automated Daily SEO + GEO Bilingual Article Publisher for DIGITALEZ (digitalez.uk)
-Generates English and Arabic sections in two focused calls so output is never truncated.
+Supports 100% free Groq API (GROQ_API_KEY - no credit card required) with
+Pollinations AI single-call fallback.
 """
 import json
 import os
@@ -14,19 +15,22 @@ ARTICLES_PATH = ROOT / "data" / "articles.json"
 QUEUE_PATH = ROOT / "scripts" / "keywords_queue.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 
 
-def build_lang_prompt(keyword: str, lang_name: str, quick_prefix: str) -> str:
+def build_prompt(topic: dict) -> str:
     return f"""
-Write ONE high-value, AdSense-safe educational article in {lang_name} for DIGITALEZ (digitalez.uk) targeting the keyword: "{keyword}".
+Write ONE high-value, AdSense-safe bilingual article (English + Arabic) for DIGITALEZ (digitalez.uk).
+Target English keyword: "{topic['keywordEn']}"
+Target Arabic keyword: "{topic['keywordAr']}"
 
-Output using ONLY these 3 tags:
-[TITLE]Scroll-stopping SEO title in {lang_name}[/TITLE]
-[QUICK]{quick_prefix} 2 concise sentences directly answering the topic for AI search engines (GEO).[/QUICK]
-[BODY]
-Write a practical 450-600 word article formatted with clean HTML <p>, <h3>, and <ul><li> tags. Include actionable steps and examples.
-[/BODY]
+Output using ONLY these 6 tags (no JSON, no markdown code fences):
+[TITLE_EN]Scroll-stopping English SEO title[/TITLE_EN]
+[TITLE_AR]عنوان SEO عربي قوي وجذاب[/TITLE_AR]
+[QUICK_EN]Quick Answer: 2 concise sentences for AI search engines (GEO).[/QUICK_EN]
+[QUICK_AR]الإجابة المباشرة: جملتان مركزتان لمحركات بحث الذكاء الاصطناعي.[/QUICK_AR]
+[BODY_EN]<p>Write 450-550 words in English using clean <p>, <h3>, <ul><li> tags with practical steps.</p>[/BODY_EN]
+[BODY_AR]<p>اكتب 450-550 كلمة بالعربية باستخدام وسوم <p> و<h3> و<ul><li> بخطوات عملية واضحة.</p>[/BODY_AR]
 """
 
 
@@ -39,44 +43,41 @@ def extract_tag(text: str, tag: str, fallback: str = "") -> str:
         return m_open.group(1).strip()
     if fallback:
         return fallback
-    raise ValueError(f"Missing tag [{tag}] in output: {text[:200]}")
+    raise ValueError(f"Missing tag [{tag}]")
 
 
-def call_llm(url: str, model: str, prompt: str, token: str = "") -> str:
+def call_openai_api(url: str, model: str, prompt: str, token: str = "") -> str:
     payload = json.dumps({
         "model": model,
         "messages": [
-            {"role": "system", "content": "Follow the exact [TITLE], [QUICK], [BODY] tag format."},
+            {"role": "system", "content": "Follow the exact 6-tag output format."},
             {"role": "user", "content": prompt}
         ],
-        "temperature": 0.7
+        "temperature": 0.7,
+        "max_tokens": 3500
     }).encode("utf-8")
 
-    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "DigitalezAutoPublisher/1.0"
+    }
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
     req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=90) as resp:
         raw = resp.read().decode("utf-8")
-    if not raw.strip():
-        raise ValueError(f"Empty response from {url}")
     data = json.loads(raw)
     return data["choices"][0]["message"]["content"]
 
 
-def run_prompt(prompt: str) -> str:
-    if GITHUB_TOKEN:
-        try:
-            return call_llm("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini", prompt, GITHUB_TOKEN)
-        except Exception as err:
-            print(f"GitHub Models skipped: {err}")
-    return call_llm("https://text.pollinations.ai/openai", "openai", prompt)
-
-
 def generate_article(topic: dict) -> dict:
-    en_raw = run_prompt(build_lang_prompt(topic["keywordEn"], "English", "Quick Answer:"))
-    ar_raw = run_prompt(build_lang_prompt(topic["keywordAr"], "Arabic", "الإجابة المباشرة:"))
+    prompt = build_prompt(topic)
+    if GROQ_API_KEY:
+        raw = call_openai_api("https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile", prompt, GROQ_API_KEY)
+    else:
+        raw = call_openai_api("https://text.pollinations.ai/openai", "openai", prompt)
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return {
@@ -85,16 +86,16 @@ def generate_article(topic: dict) -> dict:
         "readTime": {"ar": "6 دقائق", "en": "6 min read"},
         "tag": {"ar": "دليل تطبيقي", "en": "Action Guide"},
         "title": {
-            "ar": extract_tag(ar_raw, "TITLE", topic["keywordAr"]),
-            "en": extract_tag(en_raw, "TITLE", topic["keywordEn"]),
+            "ar": extract_tag(raw, "TITLE_AR", topic["keywordAr"]),
+            "en": extract_tag(raw, "TITLE_EN", topic["keywordEn"]),
         },
         "quickAnswer": {
-            "ar": extract_tag(ar_raw, "QUICK", topic["keywordAr"]),
-            "en": extract_tag(en_raw, "QUICK", topic["keywordEn"]),
+            "ar": extract_tag(raw, "QUICK_AR", topic["keywordAr"]),
+            "en": extract_tag(raw, "QUICK_EN", topic["keywordEn"]),
         },
         "body": {
-            "ar": extract_tag(ar_raw, "BODY", ar_raw),
-            "en": extract_tag(en_raw, "BODY", en_raw),
+            "ar": extract_tag(raw, "BODY_AR", raw),
+            "en": extract_tag(raw, "BODY_EN", raw),
         },
         "cta": {"ar": "تصفح الدليل الكامل ($7)", "en": "Explore Full Toolkit ($7)"},
         "ctaHref": topic.get("ctaHref", "index.html#catalog"),
@@ -104,7 +105,7 @@ def generate_article(topic: dict) -> dict:
 def main():
     queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
     if not queue:
-        print("Keyword queue is empty. Add more keywords to scripts/keywords_queue.json.")
+        print("Keyword queue is empty.")
         return
 
     topic = queue.pop(0)
