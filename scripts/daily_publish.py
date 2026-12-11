@@ -1,11 +1,12 @@
 """
 Automated Daily SEO + GEO Bilingual Article Publisher for DIGITALEZ (digitalez.uk)
-Uses free GitHub Models API (via built-in GITHUB_TOKEN) or optional GEMINI_API_KEY.
+Tries GitHub Models (free via GITHUB_TOKEN) and falls back automatically to free Pollinations AI.
 Generates 1 high-search, AdSense-safe bilingual article per run, appends to data/articles.json,
 and updates sitemap.xml.
 """
 import json
 import os
+import re
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,46 +50,51 @@ Return STRICT valid JSON only (no markdown fences) with this exact structure:
 """
 
 
-def generate_with_github_models(prompt: str) -> dict:
-    url = "https://models.github.ai/inference/chat/completions"
+def parse_json_safe(raw: str) -> dict:
+    raw = raw.strip()
+    m = re.search(r"\{[\s\S]*\}", raw)
+    if not m:
+        raise ValueError(f"No JSON object in response: {raw[:200]}")
+    return json.loads(m.group(0))
+
+
+def call_openai_compatible(url: str, model: str, prompt: str, token: str = "") -> dict:
     payload = json.dumps({
-        "model": "openai/gpt-4o-mini",
+        "model": model,
         "messages": [
-            {"role": "system", "content": "Return strict valid JSON only."},
+            {"role": "system", "content": "Return strict valid JSON only. No markdown fences."},
             {"role": "user", "content": prompt}
         ],
-        "response_format": {"type": "json_object"},
         "temperature": 0.7
     }).encode("utf-8")
 
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {GITHUB_TOKEN}",
-            "Content-Type": "application/json",
-            "Accept": "application/vnd.github+json"
-        },
-        method="POST"
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    raw = data["choices"][0]["message"]["content"]
-    return json.loads(raw)
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        text = resp.read().decode("utf-8")
+    if not text.strip():
+        raise ValueError(f"Empty response from {url}")
+    data = json.loads(text)
+    content = data["choices"][0]["message"]["content"]
+    return parse_json_safe(content)
 
 
-def generate_with_gemini(prompt: str) -> dict:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-    payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}
-    }).encode("utf-8")
+def generate_article(prompt: str) -> dict:
+    if GITHUB_TOKEN:
+        for url, model in [
+            ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
+            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
+        ]:
+            try:
+                return call_openai_compatible(url, model, prompt, GITHUB_TOKEN)
+            except Exception as err:
+                print(f"GitHub Models ({url}) skipped: {err}")
 
-    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    raw = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(raw)
+    # Free zero-key fallback
+    return call_openai_compatible("https://text.pollinations.ai/openai", "openai", prompt)
 
 
 def main():
@@ -99,13 +105,7 @@ def main():
 
     topic = queue.pop(0)
     prompt = build_prompt(topic)
-
-    if GITHUB_TOKEN:
-        article = generate_with_github_models(prompt)
-    elif GEMINI_API_KEY:
-        article = generate_with_gemini(prompt)
-    else:
-        raise SystemExit("Either GITHUB_TOKEN or GEMINI_API_KEY is required.")
+    article = generate_article(prompt)
 
     articles = json.loads(ARTICLES_PATH.read_text(encoding="utf-8")) if ARTICLES_PATH.exists() else []
     articles.insert(0, article)
