@@ -29,8 +29,8 @@ Output using ONLY these 6 tags (no JSON, no markdown code fences):
 [TITLE_AR]عنوان SEO عربي قوي وجذاب[/TITLE_AR]
 [QUICK_EN]Quick Answer: 2 concise sentences for AI search engines (GEO).[/QUICK_EN]
 [QUICK_AR]الإجابة المباشرة: جملتان مركزتان لمحركات بحث الذكاء الاصطناعي.[/QUICK_AR]
-[BODY_EN]<p>Write 450-550 words in English using clean <p>, <h3>, <ul><li> tags with practical steps.</p>[/BODY_EN]
-[BODY_AR]<p>اكتب 450-550 كلمة بالعربية باستخدام وسوم <p> و<h3> و<ul><li> بخطوات عملية واضحة.</p>[/BODY_AR]
+[BODY_EN]<p>Write a comprehensive, in-depth 900-1100 word English guide using clean <p>, <h3> (4-5 sections), <ul><li> checklists, real-world examples, and a 3-question <h3>Frequently Asked Questions</h3> section at the end.</p>[/BODY_EN]
+[BODY_AR]<p>اكتب مقالاً شاملاً ومتعمقاً من 900-1100 كلمة بالعربية الفصحى السلسة باستخدام وسوم <p> و<h3> (4-5 عناوين فرعية) و<ul><li> وأمثلة تطبيقية عملية وقسم <h3>الأسئلة الشائعة</h3> من 3 أسئلة في النهاية.</p>[/BODY_AR]
 """
 
 
@@ -54,7 +54,7 @@ def call_openai_api(url: str, model: str, prompt: str, token: str = "") -> str:
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.7,
-        "max_tokens": 3500
+        "max_tokens": 7000
     }).encode("utf-8")
 
     headers = {
@@ -75,7 +75,7 @@ def call_openai_api(url: str, model: str, prompt: str, token: str = "") -> str:
 def generate_article(topic: dict) -> dict:
     prompt = build_prompt(topic)
     if GROQ_API_KEY:
-        raw = call_openai_api("https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile", prompt, GROQ_API_KEY)
+        raw = call_openai_api("https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b", prompt, GROQ_API_KEY)
     else:
         raw = call_openai_api("https://text.pollinations.ai/openai", "openai", prompt)
 
