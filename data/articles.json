@@ -1,6 +1,35 @@
 [
   {
     "cat": "ai",
+    "date": "2026-12-12",
+    "readTime": {
+      "ar": "6 دقائق",
+      "en": "6 min read"
+    },
+    "tag": {
+      "ar": "دليل تطبيقي",
+      "en": "Action Guide"
+    },
+    "title": {
+      "ar": "كيف تؤتمت خدمة العملاء بالذكاء الاصطناعي وMake: دليل عملي خطوة بخطوة",
+      "en": "How to Automate Customer Support with Gemini and Make: A Practical Guide"
+    },
+    "quickAnswer": {
+      "ar": "اربط صندوق دعم العملاء بمنصة Make، واستخدم Gemini لتصنيف الرسائل وصياغة الردود، ثم وجّه كل حالة إلى المعالجة الآلية أو المراجعة البشرية. ابدأ بالأسئلة البسيطة، واختبر سير العمل، وأبقِ الحالات الحساسة أو غير الواضحة تحت إشراف موظف.",
+      "en": "Connect your support inbox to Make, use Gemini to classify and draft replies, then route each case for automatic handling or human review. Start with low-risk questions, test the workflow, and keep a person responsible for sensitive or uncertain cases."
+    },
+    "body": {
+      "ar": "<p>تنجح أتمتة خدمة العملاء عندما تساعد الفريق على الرد بسرعة، من دون أن تتظاهر بأن لكل مشكلة إجابة بسيطة. باستخدام Gemini وMake، يمكنك ربط الرسائل الواردة بسير عمل يحدد نوع الطلب، ويجهز رداً مناسباً، ويحيل الحالات غير الواضحة إلى موظف. قد تختلف التطبيقات والوحدات المتاحة بحسب حسابك، لكن خطوات التنفيذ الأساسية متشابهة.</p>\n\n<h3>ما دور Gemini وما دور Make؟</h3>\n<p>Make منصة أتمتة مرئية تربط الخدمات في تدفقات تُسمى السيناريوهات. يمكنها مراقبة صندوق الدعم أو نموذج التواصل، وتمرير تفاصيل الرسالة إلى Gemini، ثم إرسال النتيجة إلى نظام التذاكر أو البريد أو محادثة الفريق. يستطيع Gemini تلخيص الرسائل وتحديد الغرض والأولوية وصياغة رد اعتماداً على المعلومات التي تزوده بها. أما نظام الدعم الحالي فيبقى المصدر المعتمد لبيانات الطلبات والسياسات وسجلات العملاء.</p>\n\n<h3>الخطوة الأولى: اختر استخداماً أولياً آمناً</h3>\n<p>ابدأ بفئة محدودة لها إجابة موثوقة ومعتمدة، مثل ساعات العمل أو شرح سياسة الإرجاع أو خطوات إعادة تعيين كلمة المرور. لا تبدأ بطلبات استرداد الأموال أو الوصول إلى الحساب أو المسائل القانونية أو الصحية أو الشكاوى التي تتطلب حكماً بشرياً. جهّز مرجعاً موجزاً ومحدثاً يتضمن السياسات والروابط المعتمدة وجهات التصعيد والحالات التي يجب إحالتها إلى موظف.</p>\n\n<h3>الخطوة الثانية: أنشئ سيناريو في Make</h3>\n<ul>\n<li><strong>اختر نقطة بدء:</strong> راقب صندوق دعم مخصصاً أو قائمة انتظار في نظام التذاكر أو نموذجاً لاستقبال الطلبات الجديدة.</li>\n<li><strong>جهّز الرسالة:</strong> اجمع نص الطلب والسياق الضروري فقط، مثل",
+      "en": "<p>Customer support automation works best when it helps your team respond faster without pretending that every customer problem has a simple answer. With Gemini and Make, you can connect incoming messages to an AI-powered workflow that identifies the request, prepares a useful response, and sends uncertain cases to a person. The exact apps and module names available may vary, but the process is straightforward.</p>\n\n<h3>What Gemini and Make each do</h3>\n<p>Make is a no-code automation platform that connects services through visual workflows called scenarios. It can watch a support inbox or form, pass message details to Gemini, and send the result to a help desk, email inbox, or team chat. Gemini can summarize messages, identify intent and urgency, and draft replies based on information you provide. Your existing support system remains the source of truth for orders, policies, and customer records.</p>\n\n<h3>Step 1: Choose a safe first use case</h3>\n<p>Begin with a narrow category that has a reliable, approved answer, such as business hours, a return-policy explanation, or instructions for resetting a password. Avoid starting with refunds, account access, legal issues, health information, or complaints requiring judgment. Make a short, current reference document with approved policies, links, escalation contacts, and the situations that must be sent to a person.</p>\n\n<h3>Step 2: Build the Make scenario</h3>\n<ul>\n<li><strong>Choose a trigger:</strong> Watch a dedicated support mailbox, help-desk queue, or customer form for new requests.</li>\n<li><strong>Prepare the message:</strong> Collect the message text and only the context needed, such as a ticket ID and the customer’s chosen language. Remove unnecessary personal details.</li>\n<li><strong>Call Gemini:</strong> Use an available Gemini integration or an approved API connection. Ask it to return a concise summary, category, urgency, confidence level, draft reply, and escalation reason in a consistent structure.</li>\n<li><strong>Route the result:</strong> Use Make filters or branching rules to send safe, high-confidence drafts for review or approved low-risk replies through your chosen channel. Assign everything else to a human queue.</li>\n<li><strong>Record the outcome:</strong> Add the classification and action to the ticket so your team can see what happened.</li>\n</ul>\n\n<h3>Step 3: Write clear instructions</h3>\n<p>Tell Gemini to use only your supplied reference material, avoid guessing, and say when it cannot find an answer. Ask it not to promise refunds, make policy exceptions, or claim an action has been completed unless your system confirms it. A useful instruction might be: “Draft a friendly response in the customer’s language. If the reference does not answer the question, or the request involves payment, account security, or a complaint, recommend human review.”</p>\n\n<h3>Step 4: Add review and safety checks</h3>\n<p>For a new workflow, send drafts to an agent rather than directly to customers. Show the original message, AI summary, suggested reply, and source used. Require approval for sensitive requests, low-confidence results, angry or distressed messages, and any message containing information the model should not process. Follow your organisation’s privacy, retention, and access-control policies; never send passwords or unnecessary payment details to an AI service.</p>\n\n<h3>Step 5: Test, measure, and improve</h3>\n<p>Test representative messages, including unclear questions, multiple requests, unsupported languages, and attempts to obtain information outside the supplied policies. Check whether the scenario handles duplicate events and service errors without sending repeated replies. Track response time, agent edit rates, escalation accuracy, and customer feedback—not just the number of automated messages. Review examples regularly and update your reference material when policies change.</p>\n\n<h3>A practical launch plan</h3>\n<p>Start with one inbox and one low-risk category, run the workflow in draft-only mode, and review a sample of results with support staff. Expand automation only when replies are consistently accurate and escalation works reliably. Gemini can reduce repetitive work; Make connects the steps; trained people remain essential for empathy, exceptions, and decisions that affect customers.</p>"
+    },
+    "cta": {
+      "ar": "تصفح الدليل الكامل ($7)",
+      "en": "Explore Full Toolkit ($7)"
+    },
+    "ctaHref": "index.html#catalog"
+  },
+  {
+    "cat": "ai",
     "date": "2026-12-11",
     "readTime": {
       "ar": "6 دقائق",
