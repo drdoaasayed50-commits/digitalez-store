@@ -1169,5 +1169,224 @@ window.STORE_PRODUCTS = [
     rating: "5.0",
     reviewsCount: 162,
     image: "assets/images/covers/bundle-business-os.png"
+  },
+  // ==========================================
+  // TRAINING COURSES & PRESENTATION KITS (4 COURSES + 1 BUNDLE)
+  // ==========================================
+  {
+    id: "course-ai-ads-mastery",
+    category: "courses",
+    badge: { ar: "دورة تدريبية • PDF + PPTX", en: "Training Course • PDF + PPTX" },
+    title: {
+      ar: "دورة إنشاء الإعلانات والفيديوهات بالذكاء الاصطناعي (حقيبة عرض 24 شريحة)",
+      en: "AI Ads & Video Creation Course (24-Slide Presentation + PPTX)"
+    },
+    hook: {
+      ar: "حقيبة عرض تقديمي متكاملة من 20 شريحة احترافية (PDF + PowerPoint) لتصميم وإطلاق إعلانات وفيديوهات AI عالية التحويل.",
+      en: "A complete 24-slide presentation deck (PDF + editable PowerPoint) covering AI ad angles, hooks, visuals, and video ads."
+    },
+    description: {
+      ar: "دورة تدريبية متكاملة في صورة عرض تقديمي 16:9 تضم 6 محاور عملية: تحديد الجمهور، توليد الزوايا الإعلانية، كتابة الهوكات، تصميم الصور، إنتاج فيديوهات AI Avatar، وقياس النتائج.",
+      en: "A structured 6-module training deck (16:9) covering audience persona mapping, AI ad angles, scroll-stopping hooks, AI visuals, short-form AI video ads, and ROAS optimization."
+    },
+    features: {
+      ar: [
+        "عرض تقديمي 24 شريحة (16:9 PDF) + ملف PowerPoint (.pptx) قابل للتعديل",
+        "6 محاور تدريبية + أوراق عمل + خطة 30 يوماً",
+        "نسختان عربية وإنجليزية احترافيتان",
+        "بوستر إعلاني جاهز + تحميل فوري مدى الحياة"
+      ],
+      en: [
+        "24-slide 16:9 PDF presentation + editable PowerPoint (.pptx)",
+        "6 structured training modules + workshops + 30-day roadmap",
+        "Full Arabic & English editions included",
+        "Instant lifetime download after Stripe checkout"
+      ]
+    },
+    format: "PDF + PPTX (AR + EN)",
+    pages: "24 Slides",
+    priceCents: 700,
+    originalPriceCents: 1900,
+    rating: "5.0",
+    reviewsCount: 94,
+    image: "assets/images/covers/course-ai-ads-mastery.png",
+    downloads: {
+      ar: "downloads/course-ai-ads-mastery-ar.pdf",
+      en: "downloads/course-ai-ads-mastery-en.pdf",
+      pptxAr: "downloads/course-ai-ads-mastery-ar.pptx",
+      pptxEn: "downloads/course-ai-ads-mastery-en.pptx"
+    }
+  },
+  {
+    id: "course-whatsapp-crm-ai",
+    category: "courses",
+    badge: { ar: "دورة تدريبية • PDF + PPTX", en: "Training Course • PDF + PPTX" },
+    title: {
+      ar: "دورة إدارة محادثات العملاء والأتمتة عبر واتساب API وCRM",
+      en: "AI Customer Conversations & WhatsApp CRM Course (24-Slide Deck + PPTX)"
+    },
+    hook: {
+      ar: "حوّل رسائل الواتساب إلى خط مبيعات مؤتمت يرد خلال ثوانٍ ويغلق الصفقات — حقيبة عرض كاملة PDF + PowerPoint.",
+      en: "Turn WhatsApp inquiries into an automated AI sales pipeline—24-slide presentation deck (PDF + editable PPTX)."
+    },
+    description: {
+      ar: "تغطي 6 محاور عملية: تحليل نية الشراء، صياغة الردود الإقناعية، أتمتة الأسئلة المتكررة 24/7، تصنيف وتوجيه المحادثات، بناء CRM المتابعة، ومؤشرات سرعة الاستجابة.",
+      en: "Covers 6 actionable modules: intent analysis, persuasive AI replies, 24/7 FAQ automation, CRM tagging & routing, follow-up sequences, and response KPIs."
+    },
+    features: {
+      ar: [
+        "عرض تقديمي 24 شريحة (16:9 PDF) + ملف PowerPoint (.pptx) قابل للتعديل",
+        "6 محاور عملية + قائمة تنفيذ + مؤشرات قياس الأداء",
+        "نسختان عربية وإنجليزية احترافيتان",
+        "تحميل فوري مباشر بعد الدفع"
+      ],
+      en: [
+        "24-slide 16:9 PDF presentation + editable PowerPoint (.pptx)",
+        "6 practical modules + execution checklist + KPI benchmarks",
+        "Full Arabic & English editions included",
+        "Instant lifetime download after Stripe checkout"
+      ]
+    },
+    format: "PDF + PPTX (AR + EN)",
+    pages: "24 Slides",
+    priceCents: 700,
+    originalPriceCents: 1900,
+    rating: "4.9",
+    reviewsCount: 81,
+    image: "assets/images/covers/course-whatsapp-crm-ai.png",
+    downloads: {
+      ar: "downloads/course-whatsapp-crm-ai-ar.pdf",
+      en: "downloads/course-whatsapp-crm-ai-en.pdf",
+      pptxAr: "downloads/course-whatsapp-crm-ai-ar.pptx",
+      pptxEn: "downloads/course-whatsapp-crm-ai-en.pptx"
+    }
+  },
+  {
+    id: "course-claude-business-pro",
+    category: "courses",
+    badge: { ar: "دورة تدريبية • PDF + PPTX", en: "Training Course • PDF + PPTX" },
+    title: {
+      ar: "دورة كلود (Claude) الاحترافية لتسريع الأعمال وإنتاج المشاريع",
+      en: "Claude AI Pro for Business Acceleration Course (24-Slide Deck + PPTX)"
+    },
+    hook: {
+      ar: "أتقن Claude Projects وهندسة الأوامر وتحليل التقارير وبناء الأدوات التفاعلية — عرض تقديمي 20 شريحة PDF + PPTX.",
+      en: "Master Claude Projects, structured prompting, data analysis & interactive artifacts—24-slide PDF + PPTX deck."
+    },
+    description: {
+      ar: "حقيبة تدريبية متكاملة في 6 محاور: قدرات Claude للأعمال، الأوامر الدقيقة، تخصيص المشاريع بهوية شركتك، تحليل البيانات، بناء الأدوات التفاعلية، وتوحيد إجراءات العمل SOPs.",
+      en: "Complete 6-module training kit: Claude capabilities, precision XML/few-shot prompting, custom Projects, data synthesis, interactive Artifacts, and SOP automation."
+    },
+    features: {
+      ar: [
+        "عرض تقديمي 24 شريحة (16:9 PDF) + ملف PowerPoint (.pptx) قابل للتعديل",
+        "6 محاور احترافية + دراسة حالة + خطة 30 يوماً",
+        "نسختان عربية وإنجليزية احترافيتان",
+        "تحميل فوري مباشر بعد الدفع"
+      ],
+      en: [
+        "24-slide 16:9 PDF presentation + editable PowerPoint (.pptx)",
+        "6 pro modules + case study + 30-day implementation plan",
+        "Full Arabic & English editions included",
+        "Instant lifetime download after Stripe checkout"
+      ]
+    },
+    format: "PDF + PPTX (AR + EN)",
+    pages: "24 Slides",
+    priceCents: 700,
+    originalPriceCents: 1900,
+    rating: "5.0",
+    reviewsCount: 112,
+    image: "assets/images/covers/course-claude-business-pro.png",
+    downloads: {
+      ar: "downloads/course-claude-business-pro-ar.pdf",
+      en: "downloads/course-claude-business-pro-en.pdf",
+      pptxAr: "downloads/course-claude-business-pro-ar.pptx",
+      pptxEn: "downloads/course-claude-business-pro-en.pptx"
+    }
+  },
+  {
+    id: "course-digital-marketing-seo-geo",
+    category: "courses",
+    badge: { ar: "دورة تدريبية • PDF + PPTX", en: "Training Course • PDF + PPTX" },
+    title: {
+      ar: "دورة مهارات التسويق الرقمي وصناعة المحتوى وSEO / GEO",
+      en: "Modern Digital Marketing, Content & SEO/GEO Course (24-Slide Deck + PPTX)"
+    },
+    hook: {
+      ar: "من دراسة السوق وصناعة المحتوى الفيروسي حتى تصدر جوجل (SEO) ومحركات الذكاء الاصطناعي (GEO) — عرض تقديمي 24 شريحة.",
+      en: "From market positioning and viral hooks to ranking on Google (SEO) and AI Search (GEO)—24-slide PDF + PPTX."
+    },
+    description: {
+      ar: "حقيبة عرض تدريبية من 6 محاور: قمع التسويق الحديث، تحليل المنافسين، صناعة المحتوى والكاروسيل، استراتيجيات SEO وGEO وllms.txt، الحملات المدفوعة، ومؤشرات العائد.",
+      en: "6-module training presentation: modern funnels, competitor positioning, viral content systems, Google SEO + AI Search GEO (llms.txt), paid ads, and ROI analytics."
+    },
+    features: {
+      ar: [
+        "عرض تقديمي 24 شريحة (16:9 PDF) + ملف PowerPoint (.pptx) قابل للتعديل",
+        "6 محاور شاملة + مؤشرات KPI + قائمة أدوات",
+        "نسختان عربية وإنجليزية احترافيتان",
+        "تحميل فوري مباشر بعد الدفع"
+      ],
+      en: [
+        "24-slide 16:9 PDF presentation + editable PowerPoint (.pptx)",
+        "6 comprehensive modules + KPIs + resource toolkit",
+        "Full Arabic & English editions included",
+        "Instant lifetime download after Stripe checkout"
+      ]
+    },
+    format: "PDF + PPTX (AR + EN)",
+    pages: "24 Slides",
+    priceCents: 700,
+    originalPriceCents: 1900,
+    rating: "4.9",
+    reviewsCount: 89,
+    image: "assets/images/covers/course-digital-marketing-seo-geo.png",
+    downloads: {
+      ar: "downloads/course-digital-marketing-seo-geo-ar.pdf",
+      en: "downloads/course-digital-marketing-seo-geo-en.pdf",
+      pptxAr: "downloads/course-digital-marketing-seo-geo-ar.pptx",
+      pptxEn: "downloads/course-digital-marketing-seo-geo-en.pptx"
+    }
+  },
+  {
+    id: "bundle-training-courses",
+    category: "bundles",
+    isBundle: true,
+    bundleItems: [
+      "course-ai-ads-mastery", "course-whatsapp-crm-ai", "course-claude-business-pro", "course-digital-marketing-seo-geo"
+    ],
+    badge: { ar: "باقة الدورات التدريبية • وفر 32%", en: "Courses Bundle • Save 32%" },
+    title: {
+      ar: "باقة الدورات التدريبية وحقائب العرض الكاملة (4 دورات • 96 شريحة + PPTX)",
+      en: "Complete Training Courses & Slide Decks Bundle (4 Courses • 96 Slides + PPTX)"
+    },
+    hook: {
+      ar: "احصل على الدورات الأربع كاملة بصيغتي PDF 16:9 وPowerPoint القابل للتعديل بالعربية والإنجليزية بسعر باقة واحد.",
+      en: "Get all 4 training course decks in both 16:9 PDF and editable PowerPoint (.pptx), AR + EN, in one bundle."
+    },
+    description: {
+      ar: "تشمل الدورات الأربع كاملة: الإعلانات بالذكاء الاصطناعي، واتساب CRM، احتراف Claude للأعمال، والتسويق الرقمي وSEO/GEO (16 ملفاً PDF + PPTX).",
+      en: "Includes all 4 flagship courses: AI Ads & Video, WhatsApp CRM Automation, Claude AI Pro, and Digital Marketing + SEO/GEO (16 PDF & PPTX files)."
+    },
+    features: {
+      ar: [
+        "4 حقائب دورات تدريبية كاملة (96 شريحة عرض احترافية)",
+        "8 ملفات PDF (عربي + إنجليزي) + 8 ملفات PowerPoint (.pptx)",
+        "جاهزة للتعلم الشخصي أو تقديم الدورات وورش العمل"
+      ],
+      en: [
+        "All 4 complete course decks (96 pro presentation slides)",
+        "8 PDF decks (AR + EN) + 8 editable PowerPoint (.pptx) files",
+        "Ideal for self-paced mastery, workshops & team training"
+      ]
+    },
+    format: "16 Files (PDF + PPTX)",
+    pages: "96 Slides",
+    priceCents: 1900,
+    originalPriceCents: 2800,
+    rating: "5.0",
+    reviewsCount: 64,
+    image: "assets/images/covers/course-ai-ads-mastery.png"
   }
 ];
