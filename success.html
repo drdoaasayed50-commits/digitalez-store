@@ -106,9 +106,13 @@
             ${isEn ? `
               <a class="btn btn-primary" href="${p.downloads.en}" download>Download PDF (English)</a>
               <a class="btn btn-ghost" href="${p.downloads.ar}" download>Download PDF (Arabic)</a>
+              ${p.downloads.pptxEn ? `<a class="btn btn-ghost" href="${p.downloads.pptxEn}" download>Download PowerPoint (.pptx EN)</a>` : ""}
+              ${p.downloads.pptxAr ? `<a class="btn btn-ghost" href="${p.downloads.pptxAr}" download>Download PowerPoint (.pptx AR)</a>` : ""}
             ` : `
               <a class="btn btn-primary" href="${p.downloads.ar}" download>تحميل PDF (النسخة العربية)</a>
               <a class="btn btn-ghost" href="${p.downloads.en}" download>تحميل PDF (النسخة الإنجليزية)</a>
+              ${p.downloads.pptxAr ? `<a class="btn btn-ghost" href="${p.downloads.pptxAr}" download>تحميل PowerPoint (.pptx عربي)</a>` : ""}
+              ${p.downloads.pptxEn ? `<a class="btn btn-ghost" href="${p.downloads.pptxEn}" download>تحميل PowerPoint (.pptx إنجليزي)</a>` : ""}
             `}
           </div>
         </div>
