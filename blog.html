@@ -356,7 +356,7 @@
         <article class="step-card" style="padding:28px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <span class="eyebrow" style="margin:0;">${a.tag[lang]}</span>
-            <span style="font-size:0.84rem;color:var(--text-muted);">${a.readTime[lang]}</span>
+            <span style="font-size:0.84rem;color:var(--text-muted);">${a.date ? `📅 ${a.date} &nbsp;•&nbsp; ` : ""}${a.readTime[lang]}</span>
           </div>
           <h2 style="font-size:1.35rem;margin-bottom:12px;color:var(--charcoal);">${a.title[lang]}</h2>
           <div style="background:#fffbeb;border:1px solid rgba(241,169,28,0.45);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:0.93rem;color:#3b3e40;">
