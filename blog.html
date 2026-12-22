@@ -27,6 +27,11 @@
   </script>
   <meta name="google-adsense-account" content="ca-pub-7791512263548985" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7791512263548985" crossorigin="anonymous"></script>
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .container, #articlesContainer, .step-card { max-width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: break-word; }
+    .blog-cover-img { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 320px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; display: block; }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -354,7 +359,7 @@
 
       document.getElementById("articlesContainer").innerHTML = filtered.map((a) => `
         <article class="step-card" style="padding:28px;">
-          <img src="${a.image || 'cover.jpg'}" alt="${(a.imageAlt || ('DIGITALEZ (digitalez.uk) — ' + (a.title[lang] || ''))).replace(/"/g, '&quot;')}" title="DIGITALEZ (digitalez.uk)" style="width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:16px;display:block;" loading="lazy" />
+          <img src="${a.image || 'cover.jpg'}" alt="${(a.imageAlt || ('DIGITALEZ (digitalez.uk) — ' + (a.title[lang] || ''))).replace(/"/g, '&quot;')}" title="DIGITALEZ (digitalez.uk)" class="blog-cover-img" loading="lazy" />
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <span class="eyebrow" style="margin:0;">${a.tag[lang]}</span>
             <span style="font-size:0.84rem;color:var(--text-muted);">${a.date ? `📅 ${a.date} &nbsp;•&nbsp; ` : ""}${a.readTime[lang]}</span>
