@@ -6,6 +6,7 @@ Pollinations AI single-call fallback.
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_PATH = ROOT / "data" / "articles.json"
 QUEUE_PATH = ROOT / "scripts" / "keywords_queue.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
+IMAGES_DIR = ROOT / "images"
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 
@@ -37,13 +39,20 @@ Output using ONLY these 6 tags (no JSON, no markdown code fences):
 def extract_tag(text: str, tag: str, fallback: str = "") -> str:
     m = re.search(rf"\[{tag}\]([\s\S]*?)\[/{tag}\]", text, re.IGNORECASE)
     if m:
-        return m.group(1).strip()
-    m_open = re.search(rf"\[{tag}\]([\s\S]*)", text, re.IGNORECASE)
-    if m_open:
-        return m_open.group(1).strip()
-    if fallback:
-        return fallback
-    raise ValueError(f"Missing tag [{tag}]")
+        val = m.group(1).strip()
+    else:
+        m_open = re.search(
+            rf"\[{tag}\]([\s\S]*?)(?=\[(?:TITLE|QUICK|BODY)_(?:EN|AR)\]|$)",
+            text,
+            re.IGNORECASE,
+        )
+        if m_open:
+            val = m_open.group(1).strip()
+        elif fallback:
+            val = fallback
+        else:
+            raise ValueError(f"Missing tag [{tag}]")
+    return re.sub(r"<(li|p|h3|strong)\s+(?!(?:class|style|id|href|src|target|dir|lang)=)", r"<\1>", val, flags=re.IGNORECASE)
 
 
 def call_openai_api(url: str, model: str, prompt: str, token: str = "") -> str:
@@ -72,6 +81,35 @@ def call_openai_api(url: str, model: str, prompt: str, token: str = "") -> str:
     return data["choices"][0]["message"]["content"]
 
 
+def generate_article_image(title_en: str, cat: str, date_str: str) -> str:
+    IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+    slug = re.sub(r"[^a-z0-9]+", "-", title_en.lower()).strip("-")[:45]
+    filename = f"digitalez-uk-{date_str}-{slug}.jpg"
+    out_path = IMAGES_DIR / filename
+
+    prompt = (
+        f"clean 3d isometric editorial illustration representing '{title_en}', "
+        "modern digital product toolkit, sleek UI cards, warm gold and deep charcoal accents, "
+        "minimalist high-conversion SaaS aesthetic, no text, no watermark"
+    )
+    seed = int(date_str.replace("-", ""))
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}?width=1200&height=630&nologo=true&seed={seed}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "DigitalezAutoPublisher/1.0"})
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            img_bytes = resp.read()
+        if len(img_bytes) > 5000:
+            out_path.write_bytes(img_bytes)
+            return f"images/{filename}"
+    except Exception as e:
+        print("Image generation fallback:", e)
+
+    existing = sorted(p.name for p in IMAGES_DIR.glob("digitalez-uk-*.jpg"))
+    if existing:
+        return f"images/{existing[seed % len(existing)]}"
+    return "cover.jpg"
+
+
 def generate_article(topic: dict) -> dict:
     prompt = build_prompt(topic)
     if GROQ_API_KEY:
@@ -80,14 +118,17 @@ def generate_article(topic: dict) -> dict:
         raw = call_openai_api("https://text.pollinations.ai/openai", "openai", prompt)
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    title_en = extract_tag(raw, "TITLE_EN", topic["keywordEn"])
+    title_ar = extract_tag(raw, "TITLE_AR", topic["keywordAr"])
+    image_rel = generate_article_image(title_en, topic.get("cat", "ai"), today)
     return {
         "cat": topic["cat"],
         "date": today,
         "readTime": {"ar": "6 دقائق", "en": "6 min read"},
         "tag": {"ar": "دليل تطبيقي", "en": "Action Guide"},
         "title": {
-            "ar": extract_tag(raw, "TITLE_AR", topic["keywordAr"]),
-            "en": extract_tag(raw, "TITLE_EN", topic["keywordEn"]),
+            "ar": title_ar,
+            "en": title_en,
         },
         "quickAnswer": {
             "ar": extract_tag(raw, "QUICK_AR", topic["keywordAr"]),
@@ -97,6 +138,8 @@ def generate_article(topic: dict) -> dict:
             "ar": extract_tag(raw, "BODY_AR", raw),
             "en": extract_tag(raw, "BODY_EN", raw),
         },
+        "image": image_rel,
+        "imageAlt": f"DIGITALEZ (digitalez.uk) — {title_en}",
         "cta": {"ar": "تصفح الدليل الكامل ($7)", "en": "Explore Full Toolkit ($7)"},
         "ctaHref": topic.get("ctaHref", "index.html#catalog"),
     }
