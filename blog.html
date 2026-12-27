@@ -330,12 +330,11 @@
       document.getElementById("blogTitle").textContent = isEn
         ? "DIGITALEZ Knowledge Hub: Practical Guides for Digital Growth"
         : "مدونة DIGITALEZ: أدلة عملية لجذب النمو والربح الرقمي";
-      document.getElementById("blogSub").textContent = isEn
-        ? "12 in-depth bilingual guides with quick direct answers and actionable frameworks."
-        : "12 مقالاً متخصصاً باللغتين العربية والإنجليزية مع إجابات مباشرة وخطوات تطبيقية جاهزة.";
-
       const todayStr = new Date().toISOString().slice(0, 10);
       const published = ARTICLES.filter((a) => !a.date || a.date <= todayStr);
+      document.getElementById("blogSub").textContent = isEn
+        ? `${published.length} in-depth bilingual guides with quick direct answers and actionable frameworks.`
+        : `${published.length} مقالاً متخصصاً باللغتين العربية والإنجليزية مع إجابات مباشرة وخطوات تطبيقية جاهزة.`;
       const countCat = (c) => published.filter((a) => a.cat === c).length;
       document.getElementById("fAll").textContent = isEn ? `All (${published.length})` : `الكل (${published.length})`;
       document.getElementById("fAi").textContent = isEn ? `AI (${countCat("ai")})` : `الذكاء الاصطناعي (${countCat("ai")})`;
@@ -360,21 +359,25 @@
         return matchCat && matchQ;
       });
 
-      document.getElementById("articlesContainer").innerHTML = filtered.map((a) => `
+      const cleanSec = (s) => String(s || "").replace(/\[(?:BODY|QUICK|TITLE)_(?:AR|EN)\][\s\S]*/i, "").replace(/\[\/?(?:BODY|QUICK|TITLE)_[A-Z]+\]/gi, "").trim();
+      document.getElementById("articlesContainer").innerHTML = filtered.map((a) => {
+        const altRaw = typeof a.imageAlt === "string" ? a.imageAlt : ("DIGITALEZ (digitalez.uk) — " + (a.title[lang] || ""));
+        return `
         <article class="step-card" style="padding:28px;">
-          <img src="${a.image || 'cover.jpg'}" alt="${(a.imageAlt || ('DIGITALEZ (digitalez.uk) — ' + (a.title[lang] || ''))).replace(/"/g, '&quot;')}" title="DIGITALEZ (digitalez.uk)" class="blog-cover-img" loading="lazy" />
+          <img src="${a.image || 'cover.jpg'}" alt="${String(altRaw).replace(/"/g, '&quot;')}" title="DIGITALEZ (digitalez.uk)" class="blog-cover-img" loading="lazy" />
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <span class="eyebrow" style="margin:0;">${a.tag[lang]}</span>
             <span style="font-size:0.84rem;color:var(--text-muted);">${a.date ? `📅 ${a.date} &nbsp;•&nbsp; ` : ""}${a.readTime[lang]}</span>
           </div>
-          <h2 style="font-size:1.35rem;margin-bottom:12px;color:var(--charcoal);">${a.title[lang]}</h2>
+          <h2 style="font-size:1.35rem;margin-bottom:12px;color:var(--charcoal);">${cleanSec(a.title[lang])}</h2>
           <div style="background:#fffbeb;border:1px solid rgba(241,169,28,0.45);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:0.93rem;color:#3b3e40;">
-            ${a.quickAnswer[lang]}
+            ${cleanSec(a.quickAnswer[lang])}
           </div>
-          <p style="color:#475569;line-height:1.82;margin-bottom:16px;">${a.body[lang]}</p>
+          <div style="color:#475569;line-height:1.82;margin-bottom:16px;">${cleanSec(a.body[lang])}</div>
           <a href="${a.ctaHref}" class="btn btn-primary">${a.cta[lang]}</a>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     document.getElementById("blogFilters").addEventListener("click", (e) => {
